@@ -1,4 +1,4 @@
-const CACHE = 'clean-streak-v3';
+const CACHE = 'clean-streak-v4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png'];
 
 self.addEventListener('install', e => {

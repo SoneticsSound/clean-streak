@@ -248,12 +248,20 @@ body::before {
 }
 .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.points { border-color: var(--green); color: var(--green-bright); }
+.toast.crit { border-color: var(--gold); color: var(--gold); font-family:'Permanent Marker',cursive; font-size:1.1rem; text-shadow:0 0 12px var(--gold-glow); }
 .points-popup {
   position: fixed; pointer-events: none;
   font-family: 'Permanent Marker', cursive; font-size: 1.5rem; color: var(--gold);
   text-shadow: 0 2px 8px var(--shadow); z-index: 160; animation: pointsFly 1s ease-out forwards;
 }
 @keyframes pointsFly { 0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-60px) scale(1.3)} }
+.crit-popup {
+  position: fixed; pointer-events: none;
+  font-family: 'Permanent Marker', cursive; font-size: 2rem; color: var(--gold);
+  text-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold-glow), 0 2px 8px var(--shadow);
+  z-index: 161; animation: critFly 1.8s ease-out forwards;
+}
+@keyframes critFly { 0%{opacity:1;transform:translateY(0) scale(1.6)} 30%{opacity:1;transform:translateY(-20px) scale(1.3)} 100%{opacity:0;transform:translateY(-90px) scale(0.8)} }
 .bottom-nav {
   position: fixed; bottom: 0; left: 0; right: 0;
   background: var(--bg-deep); border-top: 2px solid var(--border);
@@ -326,6 +334,46 @@ html { scroll-behavior: smooth; }
 /* Go deeper question display */
 .deeper-q { font-family:'Patrick Hand',cursive; font-size:1rem; color:var(--gold); font-style:italic; padding:10px; background:var(--bg); border-radius:8px; border:1px solid var(--border); margin-top:8px; text-align:center; display:none; }
 .deeper-q.visible { display:block; }
+/* Milestone badges */
+.milestone-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.milestone-badge { padding:10px; background:var(--bg); border-radius:10px; border:2px solid var(--border); text-align:center; transition:all 0.3s; }
+.milestone-badge.earned { border-color:var(--gold); background:rgba(240,192,64,0.08); animation:resultReveal 0.4s ease-out; }
+.milestone-badge .m-icon { font-size:1.4rem; }
+.milestone-badge .m-name { font-family:'Permanent Marker',cursive; font-size:0.7rem; color:var(--chalk); margin:4px 0 2px; }
+.milestone-badge .m-science { font-size:0.65rem; color:var(--chalk-dim); line-height:1.3; }
+.milestone-badge .m-pts { font-family:'Inter',sans-serif; font-size:0.65rem; font-weight:700; color:var(--gold); margin-top:4px; }
+.milestone-badge.locked { opacity:0.35; }
+.milestone-badge.locked .m-name { color:var(--chalk-dim); }
+/* Trigger modal */
+.trigger-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.75); z-index:9998; justify-content:center; align-items:center; padding:20px; }
+.trigger-overlay.visible { display:flex; }
+.trigger-box { background:var(--bg-card); border:2px solid var(--accent); border-radius:16px; padding:24px 20px; max-width:360px; width:100%; max-height:70vh; overflow-y:auto; }
+.trigger-box h2 { font-family:'Permanent Marker',cursive; color:var(--accent); font-size:1.1rem; margin:0 0 4px; text-align:center; }
+.trigger-box p { font-size:0.85rem; color:var(--chalk-dim); text-align:center; margin-bottom:14px; }
+.trigger-options { display:flex; flex-direction:column; gap:6px; }
+.trigger-opt { padding:12px; border:2px solid var(--border); border-radius:10px; background:var(--bg); color:var(--chalk); font-family:'Patrick Hand',cursive; font-size:0.95rem; cursor:pointer; text-align:left; transition:all 0.15s; }
+.trigger-opt:active { transform:scale(0.97); border-color:var(--accent); }
+/* Gratitude form */
+.gratitude-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.75); z-index:9998; justify-content:center; align-items:center; padding:20px; }
+.gratitude-overlay.visible { display:flex; }
+.gratitude-box { background:var(--bg-card); border:2px solid var(--green); border-radius:16px; padding:24px 20px; max-width:360px; width:100%; }
+.gratitude-box h2 { font-family:'Permanent Marker',cursive; color:var(--green); font-size:1.1rem; margin:0 0 12px; text-align:center; }
+.gratitude-box input, .gratitude-box textarea { width:100%; padding:10px; border:2px solid var(--border); border-radius:8px; background:var(--bg); color:var(--chalk); font-family:'Patrick Hand',cursive; font-size:0.95rem; margin-bottom:8px; }
+.gratitude-box textarea { min-height:60px; resize:vertical; }
+.gratitude-box input::placeholder, .gratitude-box textarea::placeholder { color:var(--chalk-dim); }
+/* If-then plans */
+.ifthen-item { display:flex; justify-content:space-between; align-items:flex-start; padding:10px; background:var(--bg); border-radius:8px; margin-bottom:6px; gap:8px; }
+.ifthen-text { font-size:0.85rem; flex:1; line-height:1.4; }
+.ifthen-trigger { color:var(--accent); }
+.ifthen-action { color:var(--green-bright); }
+/* Trigger stats */
+.trigger-stat { display:flex; justify-content:space-between; padding:6px 10px; background:var(--bg); border-radius:6px; margin-bottom:4px; }
+.trigger-stat-name { font-size:0.85rem; color:var(--chalk); }
+.trigger-stat-count { font-family:'Inter',sans-serif; font-size:0.8rem; font-weight:700; color:var(--accent); }
+/* Sleep goal display */
+.sleep-display { display:flex; align-items:center; gap:8px; padding:8px 10px; background:var(--bg); border-radius:8px; margin-bottom:8px; }
+.sleep-display span { font-size:0.85rem; color:var(--chalk-dim); }
+.sleep-display strong { color:var(--chalk); }
 .changelog-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center; padding:20px; }
 .changelog-overlay.visible { display:flex; }
 .changelog-box { background:var(--card); border:2px solid var(--accent); border-radius:16px; padding:24px 20px; max-width:360px; width:100%; max-height:70vh; overflow-y:auto; }
@@ -414,9 +462,15 @@ html { scroll-behavior: smooth; }
         <div class="dopa-bar-track"><div class="dopa-bar-fill" id="dopa-fill" style="width:4%;background:var(--red);"></div></div>
         <div class="dopa-label"><span class="dopa-status" id="dopa-status">Start a streak</span><span class="dopa-mult" id="dopa-mult"></span></div>
       </div>
+      <div class="card" id="milestone-card">
+        <div class="card-title"><span class="star">&#127942;</span> Streak Milestones</div>
+        <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:12px;">Science-backed recovery markers. Re-earn them every streak.</p>
+        <div class="milestone-grid" id="milestone-grid"></div>
+      </div>
       <div class="card surf-card">
         <div class="card-title"><span class="star">&#127754;</span> Urge Surf</div>
-        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:12px;">Craving hitting? Ride the wave. Most urges pass in under 5 minutes.</p>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:8px;">Craving hitting? Ride the wave. Most urges pass in under 5 minutes.</p>
+        <p id="surf-ifthen" style="font-size:0.85rem;color:var(--gold);margin-bottom:12px;display:none;"></p>
         <button class="surf-btn" id="surf-start">Start Breathing</button>
         <div class="surf-active" id="surf-active">
           <div class="breath-ring" id="breath-ring">Breathe in...</div>
@@ -481,6 +535,26 @@ html { scroll-behavior: smooth; }
         </div>
         <button class="share-btn" id="share-btn">Share Report Card</button>
       </div>
+      <div class="card" id="trigger-stats-card" style="display:none;">
+        <div class="card-title"><span class="star">&#128202;</span> Trigger Patterns</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">What's tripping you up most? Awareness is the first step.</p>
+        <div id="trigger-stats"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="star">&#9889;</span> If-Then Plans</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Pre-commit to specific responses. 2-3x more effective than willpower alone (Gollwitzer).</p>
+        <div id="ifthen-list"></div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px;">
+          <input type="text" class="custom-input" id="ifthen-trigger" placeholder="If I feel... (e.g. bored after dinner)" maxlength="80" autocomplete="off">
+          <input type="text" class="custom-input" id="ifthen-action" placeholder="Then I will... (e.g. go for a walk)" maxlength="80" autocomplete="off">
+          <button class="add-btn" id="add-ifthen" style="width:100%;">Add Plan</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="star">&#128155;</span> Gratitude Log</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Gratitude raises baseline dopamine ~10% and boosts relationship satisfaction 25% (Emmons).</p>
+        <div id="gratitude-log-list"></div>
+      </div>
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> I'm Offering</div>
         <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Things you'll do for your partner. When rolled, direction locks to "You give" and location becomes "Their choice."</p>
@@ -512,6 +586,18 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> Settings</div>
+        <div id="sleep-display" class="sleep-display" style="display:none;">
+          <span>Sleep goal:</span> <strong id="sleep-goal-text">8 hours</strong>
+          <button class="remove-btn" id="sleep-edit" style="color:var(--chalk-dim);font-size:0.8rem;">edit</button>
+        </div>
+        <div id="sleep-setup" style="display:none;margin-bottom:12px;">
+          <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:8px;">Set your nightly sleep goal (hours):</p>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="number" id="sleep-hours-input" min="4" max="12" value="8" style="width:60px;padding:8px;border:2px solid var(--border);border-radius:8px;background:var(--bg);color:var(--chalk);font-family:'Inter',sans-serif;font-size:1rem;text-align:center;">
+            <span style="font-size:0.85rem;color:var(--chalk-dim);">hours per night</span>
+            <button class="add-btn" id="sleep-save" style="padding:8px 14px;">Save</button>
+          </div>
+        </div>
         <div class="settings-row">
           <button class="settings-btn" id="btn-new-day">New Day Reset</button>
           <button class="settings-btn danger" id="btn-clear-all">Clear All Data</button>
@@ -554,6 +640,7 @@ html { scroll-behavior: smooth; }
           <li style="font-size:0.8rem;color:var(--chalk-dim);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span>Dr. Stan Tatkin — <em>Wired for Love</em> (attachment styles and co-regulation in couples)</li>
           <li style="font-size:0.8rem;color:var(--chalk-dim);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span>Dr. Robert Lustig — <em>The Hacking of the American Mind</em> (sugar, dopamine vs. serotonin)</li>
           <li style="font-size:0.8rem;color:var(--chalk-dim);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span>NIDA / NIH — Cannabinoid receptor recovery, nicotine withdrawal timelines</li>
+          <li style="font-size:0.8rem;color:var(--chalk-dim);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span>Peter Gollwitzer — Implementation Intentions (If-Then planning research)</li>
         </ul>
 
         <p style="font-family:'Permanent Marker',cursive;font-size:0.95rem;color:var(--gold);margin-bottom:8px;">How to Use</p>
@@ -570,7 +657,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v2.0.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.0.0</p>
         </div>
       </div>
     </div>
@@ -590,12 +677,41 @@ html { scroll-behavior: smooth; }
     <button class="cl-dismiss" id="cl-dismiss">Got it!</button>
   </div>
 </div>
+<div class="trigger-overlay" id="trigger-overlay">
+  <div class="trigger-box">
+    <h2>What triggered it?</h2>
+    <p>No judgment — logging this builds self-awareness over time.</p>
+    <div class="trigger-options" id="trigger-options"></div>
+  </div>
+</div>
+<div class="gratitude-overlay" id="gratitude-overlay">
+  <div class="gratitude-box">
+    <h2>Count a Blessing</h2>
+    <input type="text" id="grat-title" placeholder="What are you grateful for?" maxlength="80" autocomplete="off">
+    <input type="text" id="grat-short" placeholder="Short note..." maxlength="120" autocomplete="off">
+    <textarea id="grat-long" placeholder="Want to say more? (optional)" maxlength="500"></textarea>
+    <div style="display:flex;gap:8px;">
+      <button class="surf-btn" id="grat-save" style="flex:1;border-color:var(--green);color:var(--green);">Save</button>
+      <button class="surf-btn" id="grat-cancel" style="flex:1;border-color:var(--chalk-dim);color:var(--chalk-dim);font-size:0.8rem;">Cancel</button>
+    </div>
+  </div>
+</div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='2.0.0';
+var APP_VERSION='3.0.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 // Changelog — add new entries at the top, oldest at the bottom
 var CHANGELOG = [
+  { version:'3.0.0', notes:[
+    'Streak Milestones — 11 science-backed recovery badges, re-earnable every streak',
+    'Trigger Logging — log what caused a slip, see your patterns on the Report tab',
+    'Critical Hit system — 20% chance to DOUBLE points on any quest (like rolling a nat 4+)',
+    'Gratitude Log — daily quest with title + description, viewable on Report tab',
+    'Cold Exposure quest — 200 pts for a 30-second cold shower (you earned it)',
+    'Sleep Goal tracking — set your own sleep hours, earn points for hitting them',
+    'If-Then Plans — pre-commit craving responses (Gollwitzer research: 2-3x more effective)',
+    'Random if-then plan shown during Urge Surf',
+  ]},
   { version:'2.0.0', notes:[
     'Dopamine Sensitivity meter — visual gauge showing pleasure recovery as your streak grows',
     'Urge Surf timer — 5-min animated breathing exercise with productive task suggestions',
@@ -629,126 +745,126 @@ var CHANGELOG = [
   });
 })();
 const TIPS_SPICY = [
-  "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
+  "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn't disappear — it builds, and they feel it later.",
   "Abstaining from porn increases dopamine receptor sensitivity. Real touch starts to feel electric again — every kiss, every graze registers deeper than it used to.",
-  "Feeling restless and tempted? Do 20 pushups, then text your partner that you’re saving every bit of that energy for them. Channel it. Don’t waste it on a screen.",
+  "Feeling restless and tempted? Do 20 pushups, then text your partner that you're saving every bit of that energy for them. Channel it. Don't waste it on a screen.",
   "Men who cut out solo sessions report stronger, longer-lasting performance with their partner. Your body learns to save the best for who actually matters.",
-  "Instead of opening an app you’ll regret, tell your partner exactly what you want to do to them. Be specific. Be detailed. Make them count down the hours until they see you.",
+  "Instead of opening an app you'll regret, tell your partner exactly what you want to do to them. Be specific. Be detailed. Make them count down the hours until they see you.",
   "Testosterone spikes after about 7 days of abstinence. More energy, sharper focus, higher confidence — and your partner notices all of it without you saying a word.",
-  "The craving usually isn’t about finishing — it’s about the ritual of escaping. Replace it: grab your phone, but instead of porn, write your partner a voice note telling them how bad you want them.",
+  "The craving usually isn't about finishing — it's about the ritual of escaping. Replace it: grab your phone, but instead of porn, write your partner a voice note telling them how bad you want them.",
   "Porn rewires your brain to respond to pixels instead of a real person. Every day you cut it, your reward system recalibrates back to your actual partner.",
-  "When you feel it coming on, set a 10-minute timer. If it’s still there after 10 minutes, channel it — plan what you’re going to do to your partner next time. Write it down. That’s foreplay.",
+  "When you feel it coming on, set a 10-minute timer. If it's still there after 10 minutes, channel it — plan what you're going to do to your partner next time. Write it down. That's foreplay.",
   "Eye contact during intimacy floods your brain with oxytocin — the bonding hormone. Porn trains you out of this. Abstinence brings it back, and the connection hits different.",
-  "Tell your partner you’re struggling right now — not as a weakness, but as a flex. ‘I’m this worked up and I’m saving all of it for you.’ Vulnerability mixed with desire is intoxicating.",
+  "Tell your partner you're struggling right now — not as a weakness, but as a flex. 'I'm this worked up and I'm saving all of it for you.' Vulnerability mixed with desire is intoxicating.",
   "Abstinence increases physical sensitivity across the board. Things that used to barely register — a breath on your neck, fingers on your skin — start hitting hard.",
-  "Feeling tempted? Open this app instead. Check your quests, check your points, imagine what you’ll roll next. You’re not depriving yourself — you’re investing in a better payoff.",
+  "Feeling tempted? Open this app instead. Check your quests, check your points, imagine what you'll roll next. You're not depriving yourself — you're investing in a better payoff.",
   "The discipline of not giving in builds willpower that bleeds into everything. Gym, work, weed, vaping. Saying no to one craving makes every other no easier.",
-  "Your partner can tell the difference. Presence, attention, stamina, intensity — it all improves. They don’t need to know the science. They feel the results.",
-  "Dopamine doesn’t just spike from the act — it spikes from anticipation. Telling your partner what’s coming later tonight gives you the same neurochemical hit as giving in, but it builds instead of draining.",
+  "Your partner can tell the difference. Presence, attention, stamina, intensity — it all improves. They don't need to know the science. They feel the results.",
+  "Dopamine doesn't just spike from the act — it spikes from anticipation. Telling your partner what's coming later tonight gives you the same neurochemical hit as giving in, but it builds instead of draining.",
   "Chronic cannabis use lowers testosterone over time. Cutting back lets your levels recover — more drive, more energy, more presence when it matters.",
-  "Nicotine constricts blood vessels everywhere, including where it counts most. Even a few days off vaping improves blood flow and physical sensitivity in ways you’ll both notice.",
-  "Your brain’s prefrontal cortex — the part that controls impulse and focus — is suppressed by THC. Every clean day strengthens it. Better decisions, sharper attention, more intentional intimacy.",
+  "Nicotine constricts blood vessels everywhere, including where it counts most. Even a few days off vaping improves blood flow and physical sensitivity in ways you'll both notice.",
+  "Your brain's prefrontal cortex — the part that controls impulse and focus — is suppressed by THC. Every clean day strengthens it. Better decisions, sharper attention, more intentional intimacy.",
   "Cold showers trigger a norepinephrine spike up to 300%. When a craving hits, 30 seconds of cold water kills it and leaves you wired — channel that energy toward your partner.",
   "Porn creates a tolerance loop identical to drug addiction: you need more extreme content for the same hit. Cutting it resets your baseline so real intimacy feels intense again.",
-  "Weed and vaping both suppress your endocannabinoid system — the same system that makes physical touch feel good. Quitting literally makes your partner’s hands feel better on your skin.",
-  "The average craving lasts 3-5 minutes. That’s it. Next time one hits, set a timer and spend those minutes texting your partner something they won’t forget.",
+  "Weed and vaping both suppress your endocannabinoid system — the same system that makes physical touch feel good. Quitting literally makes your partner's hands feel better on your skin.",
+  "The average craving lasts 3-5 minutes. That's it. Next time one hits, set a timer and spend those minutes texting your partner something they won't forget.",
   "Oxytocin released during physical intimacy directly competes with cortisol, your stress hormone. Your partner is a better anxiolytic than any cart.",
-  "Dopamine receptor density starts recovering within 2 weeks of cutting a habit. You’re not just quitting — you’re literally rebuilding your ability to feel pleasure from real things.",
+  "Dopamine receptor density starts recovering within 2 weeks of cutting a habit. You're not just quitting — you're literally rebuilding your ability to feel pleasure from real things.",
   "Edging and porn train your nervous system into a chronic sympathetic state — fight or flight. Your body forgets how to relax into real intimacy. Abstinence retrains the parasympathetic response.",
-  "Replace the hand-to-mouth ritual: when you’d normally reach for a vape, reach for your partner instead. A kiss, a squeeze, a whisper. Same motor pattern, completely different reward.",
-  "Research shows couples who pursue goals together report higher relationship satisfaction and stronger sexual connection. This app isn’t just about quitting — it’s foreplay with a longer fuse.",
+  "Replace the hand-to-mouth ritual: when you'd normally reach for a vape, reach for your partner instead. A kiss, a squeeze, a whisper. Same motor pattern, completely different reward.",
+  "Research shows couples who pursue goals together report higher relationship satisfaction and stronger sexual connection. This app isn't just about quitting — it's foreplay with a longer fuse.",
   "THC disrupts your circadian rhythm by suppressing melatonin. Better sleep means more energy, better mood, and more stamina — all things your partner benefits from directly.",
   "Prolactin surges after orgasm and kills motivation for hours. Skipping solo sessions keeps your drive constant — and your partner gets the full charge instead of the leftovers.",
-  "Addiction hijacks the same reward circuits as pair bonding. When you cut the artificial source, your brain redirects that wiring toward your actual partner. That’s not metaphor — it’s neuroscience.",
-  "GABA, your brain’s calming neurotransmitter, is suppressed by chronic nicotine use. Within days of cutting back, your natural calm returns — less irritable, more patient, better in bed.",
-  "Studies show that men who abstain report increased motivation to pursue their partner. The biological drive doesn’t disappear — it redirects. Use it.",
+  "Addiction hijacks the same reward circuits as pair bonding. When you cut the artificial source, your brain redirects that wiring toward your actual partner. That's not metaphor — it's neuroscience.",
+  "GABA, your brain's calming neurotransmitter, is suppressed by chronic nicotine use. Within days of cutting back, your natural calm returns — less irritable, more patient, better in bed.",
+  "Studies show that men who abstain report increased motivation to pursue their partner. The biological drive doesn't disappear — it redirects. Use it.",
   "Deep breathing activates the vagus nerve and drops your heart rate within seconds. When a craving hits, 4 seconds in, 7 seconds hold, 8 seconds out. Then text your partner.",
   "Cannabis withdrawal peaks around day 3-4 and fades significantly by day 10. The hardest part is temporary. What you build with your partner by getting through it is not.",
   "Vaping delivers nicotine faster than cigarettes, which means faster addiction loops. Each day without it weakens the loop. Your brain is literally unlearning dependence.",
-  "Physical exercise increases BDNF — brain-derived neurotrophic factor — which accelerates the rewiring process. A workout today makes tomorrow’s cravings weaker. And your partner sees the gains.",
+  "Physical exercise increases BDNF — brain-derived neurotrophic factor — which accelerates the rewiring process. A workout today makes tomorrow's cravings weaker. And your partner sees the gains.",
   "Novelty-seeking behavior drives both addiction and infidelity. When you satisfy that drive with new experiences together — new places, new positions, new rewards from this app — you protect both.",
-  "Your endocannabinoid system produces anandamide, the ‘bliss molecule,’ naturally. THC floods and dulls those receptors. Quitting restores natural bliss — including during intimacy.",
+  "Your endocannabinoid system produces anandamide, the 'bliss molecule,' naturally. THC floods and dulls those receptors. Quitting restores natural bliss — including during intimacy.",
   "Craving a vape after sex is a conditioned dopamine loop — your brain linked nicotine to post-orgasm reward. Break it by replacing it with skin-to-skin contact. Oxytocin outlasts nicotine every time.",
-  "Habit stacking works: attach a new behavior to an existing trigger. When you’d normally smoke after a meal, do a quest from this app instead. Points are more motivating than you’d think.",
-  "Mirror neurons fire when you watch your partner’s face during pleasure. Porn can’t give you that. Real-time feedback from someone who wants you is a fundamentally different neurological experience.",
-  "Accountability isn’t about shame — it’s about dopamine. Telling your partner ‘I didn’t slip today’ triggers a social reward hit that reinforces the behavior. That’s clinical, not just cute.",
-  "Every time you resist a craving, you strengthen the neural pathway for self-control. It’s like a muscle. The first week is brutal. By week three, it’s reflex. By week six, it’s identity.",
-  "When stress hits and your first instinct is to withdraw and handle it alone — a smoke, a scroll, a session — that’s avoidant coping. The craving isn’t for the substance. It’s for emotional distance. Go toward your partner instead.",
-  "Sugar, weed, nicotine, and porn all hit the same mesolimbic dopamine pathway. Your brain doesn’t distinguish between them — it just wants the spike. Cutting one while leaning on another isn’t quitting, it’s rotating.",
-  "If you reach for candy or junk food every time you skip a smoke, you’re substituting one dopamine shortcut for another. Protein, fat, and fiber keep blood sugar stable — stable blood sugar means fewer cravings across the board.",
-  "Anxious attachment makes you hypersensitive to your partner’s mood and distance. That anxiety spikes cortisol, which triggers cravings. Instead of numbing the anxiety with a hit, name it out loud: ‘I feel disconnected right now.’ That’s regulation, not weakness.",
-  "Avoidant partners self-soothe in private — weed, vaping, porn, solo sessions. It feels like independence but it’s actually emotional withdrawal. Letting your partner see you struggle is the hardest and most important thing you can do.",
-  "Refined sugar triggers the same dopamine-then-crash cycle as nicotine. If you’re cutting vaping but pounding energy drinks and candy, your reward system stays on the same roller coaster. Whole foods flatten the ride.",
-  "Secure attachment isn’t a personality type — it’s a skill you build. Every time you turn toward your partner during a craving instead of away from them, you’re literally rewiring your attachment circuitry.",
-  "The urge to isolate when you’re struggling is your nervous system choosing the safest dopamine source it knows. Your partner isn’t a threat to your autonomy — they’re an upgrade to your coping strategy.",
+  "Habit stacking works: attach a new behavior to an existing trigger. When you'd normally smoke after a meal, do a quest from this app instead. Points are more motivating than you'd think.",
+  "Mirror neurons fire when you watch your partner's face during pleasure. Porn can't give you that. Real-time feedback from someone who wants you is a fundamentally different neurological experience.",
+  "Accountability isn't about shame — it's about dopamine. Telling your partner 'I didn't slip today' triggers a social reward hit that reinforces the behavior. That's clinical, not just cute.",
+  "Every time you resist a craving, you strengthen the neural pathway for self-control. It's like a muscle. The first week is brutal. By week three, it's reflex. By week six, it's identity.",
+  "When stress hits and your first instinct is to withdraw and handle it alone — a smoke, a scroll, a session — that's avoidant coping. The craving isn't for the substance. It's for emotional distance. Go toward your partner instead.",
+  "Sugar, weed, nicotine, and porn all hit the same mesolimbic dopamine pathway. Your brain doesn't distinguish between them — it just wants the spike. Cutting one while leaning on another isn't quitting, it's rotating.",
+  "If you reach for candy or junk food every time you skip a smoke, you're substituting one dopamine shortcut for another. Protein, fat, and fiber keep blood sugar stable — stable blood sugar means fewer cravings across the board.",
+  "Anxious attachment makes you hypersensitive to your partner's mood and distance. That anxiety spikes cortisol, which triggers cravings. Instead of numbing the anxiety with a hit, name it out loud: 'I feel disconnected right now.' That's regulation, not weakness.",
+  "Avoidant partners self-soothe in private — weed, vaping, porn, solo sessions. It feels like independence but it's actually emotional withdrawal. Letting your partner see you struggle is the hardest and most important thing you can do.",
+  "Refined sugar triggers the same dopamine-then-crash cycle as nicotine. If you're cutting vaping but pounding energy drinks and candy, your reward system stays on the same roller coaster. Whole foods flatten the ride.",
+  "Secure attachment isn't a personality type — it's a skill you build. Every time you turn toward your partner during a craving instead of away from them, you're literally rewiring your attachment circuitry.",
+  "The urge to isolate when you're struggling is your nervous system choosing the safest dopamine source it knows. Your partner isn't a threat to your autonomy — they're an upgrade to your coping strategy.",
   "Gut bacteria influence cravings directly — sugar and processed food feed bacteria that signal your brain to want more. Within a week of eating cleaner, the bacterial population shifts and cravings genuinely weaken.",
-  "Co-regulation — calming down through another person’s nervous system — is more effective than self-regulation for most people. Your partner’s heartbeat, breath, and voice are literally anti-craving tools.",
-  "When you catch yourself thinking ‘I’ll just have one’ or ‘I deserve this,’ that’s your limbic system negotiating with your prefrontal cortex. It’s not rational — it’s a sales pitch from the part of your brain that only thinks 90 seconds ahead.",
-  "Intermittent fasting research shows that hunger and craving share neural pathways. If you’re used to eating or smoking on a schedule, breaking the schedule itself — not just the substance — weakens the loop.",
+  "Co-regulation — calming down through another person's nervous system — is more effective than self-regulation for most people. Your partner's heartbeat, breath, and voice are literally anti-craving tools.",
+  "When you catch yourself thinking 'I'll just have one' or 'I deserve this,' that's your limbic system negotiating with your prefrontal cortex. It's not rational — it's a sales pitch from the part of your brain that only thinks 90 seconds ahead.",
+  "Intermittent fasting research shows that hunger and craving share neural pathways. If you're used to eating or smoking on a schedule, breaking the schedule itself — not just the substance — weakens the loop.",
   "Couples who repair after conflict — who come back and reconnect instead of retreating — show the same neural patterns as people in addiction recovery. Repair is a skill, and it uses the same willpower muscle.",
-  "The opposite of addiction isn’t sobriety — it’s connection. That’s not a bumper sticker; it’s from Dr. Gabor Maté’s clinical research. Every time you choose your partner over a craving, you’re proving it.",
+  "The opposite of addiction isn't sobriety — it's connection. That's not a bumper sticker; it's from Dr. Gabor Maté's clinical research. Every time you choose your partner over a craving, you're proving it.",
   "Your nervous system was shaped by your earliest relationships. If closeness felt unsafe growing up, your brain learned to self-soothe alone. Substances fill that gap. Choosing your partner instead teaches your brain a new pattern — slowly, but permanently.",
-  "Dopamine fasting isn’t about deprivation — it’s about recalibration. When you cut every shortcut for 48 hours, your baseline resets. Food tastes better, music hits harder, and your partner’s touch registers like it did at the beginning.",
+  "Dopamine fasting isn't about deprivation — it's about recalibration. When you cut every shortcut for 48 hours, your baseline resets. Food tastes better, music hits harder, and your partner's touch registers like it did at the beginning.",
 ];
 const TIPS_FUN = [
-  "Breaking a habit rewires your brain’s reward system. After a few weeks, the things that actually matter — connection, laughter, rest — start feeling better than the habit ever did.",
+  "Breaking a habit rewires your brain's reward system. After a few weeks, the things that actually matter — connection, laughter, rest — start feeling better than the habit ever did.",
   "Craving a hit? Go find your partner instead. A 2-minute hug releases more oxytocin than any cart ever will. Physical affection is literally a coping mechanism.",
   "Discipline in one area of your life overflows into everything else. Saying no to weed and vaping makes it easier to say yes to working out, eating better, and being present.",
-  "The craving isn’t always about the high — it’s about the ritual. Replace it: make tea, do a breathing exercise, step outside, text your partner. Same pause, better outcome.",
-  "Weed dulls REM sleep — your brain’s recovery mode. Within a week of cutting back, dreams come back vivid and you wake up actually rested.",
+  "The craving isn't always about the high — it's about the ritual. Replace it: make tea, do a breathing exercise, step outside, text your partner. Same pause, better outcome.",
+  "Weed dulls REM sleep — your brain's recovery mode. Within a week of cutting back, dreams come back vivid and you wake up actually rested.",
   "When the urge hits, go make food together instead. Cooking is hands-busy, creative, and ends with something better than a high — a meal you made as a team.",
-  "Accountability partners increase habit-change success by over 65%. You’re not doing this alone, and that’s the whole point of this app.",
+  "Accountability partners increase habit-change success by over 65%. You're not doing this alone, and that's the whole point of this app.",
   "Exercise produces endorphins that directly compete with cravings. Even a 10-minute walk can cut the urge in half. Grab your partner and go.",
-  "THC stays in your system for weeks. The longer you go clean, the sharper your memory, focus, and motivation get — it’s not subtle.",
-  "When a craving hits, tell yourself: ‘10 minutes.’ Set a timer. Most cravings peak and fade in under 10. If it passes, you just won. If not, open the app and check your streak.",
-  "The money you save from not buying carts and bud adds up fast. Track it — that’s date money, trip money, treat-yourself money.",
-  "Struggling? Say it out loud to your partner: ‘I really want to smoke right now.’ You’re not being weak — you’re being accountable. They’d rather hear it than watch you slip alone.",
-  "Weed feels like it kills anxiety, but it’s borrowing calm from tomorrow. Breaking the cycle shows you what real baseline calm feels like.",
-  "Tempted? Open this app. Check your points, knock out a quest, look at your streak. You built momentum — don’t trade it for one hit you won’t even remember tomorrow.",
+  "THC stays in your system for weeks. The longer you go clean, the sharper your memory, focus, and motivation get — it's not subtle.",
+  "When a craving hits, tell yourself: '10 minutes.' Set a timer. Most cravings peak and fade in under 10. If it passes, you just won. If not, open the app and check your streak.",
+  "The money you save from not buying carts and bud adds up fast. Track it — that's date money, trip money, treat-yourself money.",
+  "Struggling? Say it out loud to your partner: 'I really want to smoke right now.' You're not being weak — you're being accountable. They'd rather hear it than watch you slip alone.",
+  "Weed feels like it kills anxiety, but it's borrowing calm from tomorrow. Breaking the cycle shows you what real baseline calm feels like.",
+  "Tempted? Open this app. Check your points, knock out a quest, look at your streak. You built momentum — don't trade it for one hit you won't even remember tomorrow.",
   "Your partner noticing your effort is one of the most powerful motivators there is. Progress they can see makes both of you want to keep going.",
-  "Dopamine doesn’t just drop when you quit — it recovers. Receptor density starts bouncing back within 2 weeks. The things that felt flat start feeling vivid again: food, music, conversation, your partner.",
+  "Dopamine doesn't just drop when you quit — it recovers. Receptor density starts bouncing back within 2 weeks. The things that felt flat start feeling vivid again: food, music, conversation, your partner.",
   "THC suppresses your endocannabinoid system, which regulates mood, appetite, and pain naturally. Quitting restores the system your body already has — you stop needing an external source of calm.",
   "Nicotine narrows blood vessels and raises resting heart rate. Even a few days off a vape lowers blood pressure, improves circulation, and gives you noticeably more physical energy.",
-  "Your prefrontal cortex — decision-making, impulse control, long-term planning — is actively suppressed by THC. Every clean day sharpens it. You’ll notice it in conversations before you notice it anywhere else.",
+  "Your prefrontal cortex — decision-making, impulse control, long-term planning — is actively suppressed by THC. Every clean day sharpens it. You'll notice it in conversations before you notice it anywhere else.",
   "Cold water exposure triggers a norepinephrine spike of up to 300%. A 30-second cold rinse at the end of a shower kills a craving and boosts alertness for hours.",
   "Cannabis withdrawal peaks around days 3-4 and drops significantly by day 10. The worst part is temporary. Knowing when it ends makes it easier to ride out.",
   "Vaping delivers nicotine to the brain faster than cigarettes, creating tighter addiction loops. Each day without it loosens the loop. Your brain is literally unlearning the pattern.",
-  "GABA, your brain’s natural calming neurotransmitter, is suppressed by chronic nicotine. Within days of stopping, your baseline anxiety actually drops — the vape was causing the restlessness it seemed to fix.",
-  "Habit stacking works: attach a new behavior to an existing trigger. When you’d normally smoke after a meal, check this app instead. Knock out a quest. The points replace the ritual.",
+  "GABA, your brain's natural calming neurotransmitter, is suppressed by chronic nicotine. Within days of stopping, your baseline anxiety actually drops — the vape was causing the restlessness it seemed to fix.",
+  "Habit stacking works: attach a new behavior to an existing trigger. When you'd normally smoke after a meal, check this app instead. Knock out a quest. The points replace the ritual.",
   "Replace the hand-to-mouth ritual with something physical: chew gum, drink ice water, squeeze a stress ball, do 10 pushups. Same motor interruption, no chemicals.",
   "Deep breathing activates the vagus nerve and drops cortisol within seconds. When a craving hits: 4 seconds in, 7 hold, 8 out. Three rounds and the peak passes.",
-  "BDNF — brain-derived neurotrophic factor — increases with exercise and accelerates neural rewiring. A workout today literally makes tomorrow’s craving weaker at the cellular level.",
-  "Your brain can’t tell the difference between imagining a reward and experiencing one — both release dopamine. Visualize what you’ll spend your points on instead of giving in.",
-  "Journaling for 5 minutes about how you feel during a craving has been shown to reduce craving intensity by up to 40%. Name it to tame it — that’s not a slogan, it’s neuroscience.",
+  "BDNF — brain-derived neurotrophic factor — increases with exercise and accelerates neural rewiring. A workout today literally makes tomorrow's craving weaker at the cellular level.",
+  "Your brain can't tell the difference between imagining a reward and experiencing one — both release dopamine. Visualize what you'll spend your points on instead of giving in.",
+  "Journaling for 5 minutes about how you feel during a craving has been shown to reduce craving intensity by up to 40%. Name it to tame it — that's not a slogan, it's neuroscience.",
   "Chronic weed use reduces the density of CB1 receptors in your brain. They start recovering within 2 days of stopping and normalize within about 4 weeks. Your natural mood system comes back online.",
-  "Dehydration amplifies cravings. Your brain misreads thirst as wanting something. Drink a full glass of cold water before deciding whether you actually need a hit. Most of the time, you don’t.",
-  "THC blocks acetylcholine, which is essential for memory consolidation. Within a week of cutting back, you’ll notice you’re remembering names, conversations, and small details you’d been dropping.",
-  "The average craving lasts 3-5 minutes. That’s it. Setting a timer and watching it count down gives your prefrontal cortex enough time to override the impulse.",
+  "Dehydration amplifies cravings. Your brain misreads thirst as wanting something. Drink a full glass of cold water before deciding whether you actually need a hit. Most of the time, you don't.",
+  "THC blocks acetylcholine, which is essential for memory consolidation. Within a week of cutting back, you'll notice you're remembering names, conversations, and small details you'd been dropping.",
+  "The average craving lasts 3-5 minutes. That's it. Setting a timer and watching it count down gives your prefrontal cortex enough time to override the impulse.",
   "Weed suppresses REM sleep, but it also disrupts slow-wave sleep — the phase where your body physically recovers. Quitting improves both. You wake up feeling like a different person.",
-  "Social accountability raises habit-change success rates by over 65%. Telling your partner ‘I didn’t slip today’ isn’t just honesty — it’s a dopamine hit that reinforces the behavior.",
+  "Social accountability raises habit-change success rates by over 65%. Telling your partner 'I didn't slip today' isn't just honesty — it's a dopamine hit that reinforces the behavior.",
   "Nicotine creates a cycle: it spikes dopamine, then crashes it below baseline, which triggers the next craving. Each day without it flattens the cycle. By week two, the dips stop.",
   "Physical exercise produces endocannabinoids — the same molecules THC mimics. A 20-minute run gives you a natural version of the calm weed provides, without the cognitive fog.",
-  "Protein-rich meals stabilize blood sugar and reduce impulsive behavior. When you’re eating well, your brain has less reason to chase a quick dopamine fix from a vape or a bowl.",
-  "Boredom isn’t a feeling — it’s a signal that your dopamine is below baseline. Instead of raising it artificially, do something that builds: cook, clean, create, move. Earned dopamine lasts longer.",
+  "Protein-rich meals stabilize blood sugar and reduce impulsive behavior. When you're eating well, your brain has less reason to chase a quick dopamine fix from a vape or a bowl.",
+  "Boredom isn't a feeling — it's a signal that your dopamine is below baseline. Instead of raising it artificially, do something that builds: cook, clean, create, move. Earned dopamine lasts longer.",
   "Addiction research shows that environment is a bigger trigger than willpower. If you always smoke in one spot, rearrange it. Change the chair, the view, the routine. Break the cue.",
   "Gratitude practice raises baseline dopamine by about 10% — not a lot, but it stacks. Telling your partner one thing you appreciate about them each day is literally neurochemical self-improvement.",
   "Magnesium deficiency worsens anxiety and cravings. Dark chocolate, spinach, almonds, and bananas are high in magnesium. Snacking on them during a craving serves double duty.",
-  "Every time you resist a craving, you strengthen the neural pathway for self-control. First week is hard. By week three, it’s habit. By week six, it’s just who you are.",
-  "Your partner choosing to do this with you is the most powerful predictor of success. Mutual effort beats solo willpower every time. You’re not quitting alone — you’re building something together.",
-  "When stress hits and your first instinct is to withdraw — a smoke, a scroll, a solo session — that’s avoidant coping. The craving isn’t for the substance. It’s for emotional distance. Go toward your partner instead.",
-  "Sugar, weed, nicotine, and doom-scrolling all hit the same mesolimbic dopamine pathway. Your brain doesn’t distinguish between them — it just wants the spike. Cutting one while leaning on another isn’t quitting, it’s rotating.",
-  "If you reach for candy or junk food every time you skip a smoke, you’re substituting one dopamine shortcut for another. Protein, fat, and fiber keep blood sugar stable — stable blood sugar means fewer cravings across the board.",
-  "Anxious attachment makes you hypersensitive to your partner’s mood and distance. That anxiety spikes cortisol, which triggers cravings. Instead of numbing the anxiety, name it out loud: ‘I feel disconnected right now.’ That’s regulation, not weakness.",
-  "Avoidant partners self-soothe in private — weed, vaping, scrolling, isolating. It feels like independence but it’s emotional withdrawal. Letting your partner see you struggle is the hardest and most important thing you can do.",
-  "Refined sugar triggers the same dopamine-then-crash cycle as nicotine. If you’re cutting vaping but pounding energy drinks and candy, your reward system stays on the same roller coaster. Whole foods flatten the ride.",
-  "Secure attachment isn’t a personality type — it’s a skill you build. Every time you turn toward your partner during a craving instead of away from them, you’re literally rewiring your attachment circuitry.",
-  "The urge to isolate when you’re struggling is your nervous system choosing the safest dopamine source it knows. Your partner isn’t a threat to your autonomy — they’re an upgrade to your coping strategy.",
+  "Every time you resist a craving, you strengthen the neural pathway for self-control. First week is hard. By week three, it's habit. By week six, it's just who you are.",
+  "Your partner choosing to do this with you is the most powerful predictor of success. Mutual effort beats solo willpower every time. You're not quitting alone — you're building something together.",
+  "When stress hits and your first instinct is to withdraw — a smoke, a scroll, a solo session — that's avoidant coping. The craving isn't for the substance. It's for emotional distance. Go toward your partner instead.",
+  "Sugar, weed, nicotine, and doom-scrolling all hit the same mesolimbic dopamine pathway. Your brain doesn't distinguish between them — it just wants the spike. Cutting one while leaning on another isn't quitting, it's rotating.",
+  "If you reach for candy or junk food every time you skip a smoke, you're substituting one dopamine shortcut for another. Protein, fat, and fiber keep blood sugar stable — stable blood sugar means fewer cravings across the board.",
+  "Anxious attachment makes you hypersensitive to your partner's mood and distance. That anxiety spikes cortisol, which triggers cravings. Instead of numbing the anxiety, name it out loud: 'I feel disconnected right now.' That's regulation, not weakness.",
+  "Avoidant partners self-soothe in private — weed, vaping, scrolling, isolating. It feels like independence but it's emotional withdrawal. Letting your partner see you struggle is the hardest and most important thing you can do.",
+  "Refined sugar triggers the same dopamine-then-crash cycle as nicotine. If you're cutting vaping but pounding energy drinks and candy, your reward system stays on the same roller coaster. Whole foods flatten the ride.",
+  "Secure attachment isn't a personality type — it's a skill you build. Every time you turn toward your partner during a craving instead of away from them, you're literally rewiring your attachment circuitry.",
+  "The urge to isolate when you're struggling is your nervous system choosing the safest dopamine source it knows. Your partner isn't a threat to your autonomy — they're an upgrade to your coping strategy.",
   "Gut bacteria influence cravings directly — sugar and processed food feed bacteria that signal your brain to want more. Within a week of eating cleaner, the bacterial population shifts and cravings genuinely weaken.",
-  "Co-regulation — calming down through another person’s nervous system — is more effective than self-regulation for most people. Your partner’s heartbeat, breath, and voice are literally anti-craving tools.",
-  "When you catch yourself thinking ‘I’ll just have one’ or ‘I deserve this,’ that’s your limbic system negotiating with your prefrontal cortex. It’s not rational — it’s a sales pitch from the part of your brain that only thinks 90 seconds ahead.",
-  "Intermittent fasting research shows that hunger and craving share neural pathways. If you’re used to eating or smoking on a schedule, breaking the schedule itself — not just the substance — weakens the loop.",
+  "Co-regulation — calming down through another person's nervous system — is more effective than self-regulation for most people. Your partner's heartbeat, breath, and voice are literally anti-craving tools.",
+  "When you catch yourself thinking 'I'll just have one' or 'I deserve this,' that's your limbic system negotiating with your prefrontal cortex. It's not rational — it's a sales pitch from the part of your brain that only thinks 90 seconds ahead.",
+  "Intermittent fasting research shows that hunger and craving share neural pathways. If you're used to eating or smoking on a schedule, breaking the schedule itself — not just the substance — weakens the loop.",
   "Couples who repair after conflict — who come back and reconnect instead of retreating — show the same neural patterns as people in addiction recovery. Repair is a skill, and it uses the same willpower muscle.",
-  "The opposite of addiction isn’t sobriety — it’s connection. That’s not a bumper sticker; it’s from Dr. Gabor Maté’s clinical research. Every time you choose your partner over a craving, you’re proving it.",
+  "The opposite of addiction isn't sobriety — it's connection. That's not a bumper sticker; it's from Dr. Gabor Maté's clinical research. Every time you choose your partner over a craving, you're proving it.",
   "Your nervous system was shaped by your earliest relationships. If closeness felt unsafe growing up, your brain learned to self-soothe alone. Substances fill that gap. Choosing your partner instead teaches your brain a new pattern — slowly, but permanently.",
   "Dopamine fasting isn't about deprivation — it's about recalibration. When you cut every shortcut for 48 hours, your baseline resets. Food tastes better, music hits harder, and everything feels vivid again.",
 ];
@@ -817,6 +933,25 @@ const DURATIONS = {
   fullservice:['All night'],
 };
 const DIRECTIONS = ['You give','You get'];
+// Milestone definitions: hours threshold, name, science, points, icon
+const MILESTONES = [
+  {id:'m30',hrs:0.5,name:'30 Minutes',science:'You chose differently. That is the first step.',pts:10,icon:'\u{1F331}'},
+  {id:'m1h',hrs:1,name:'1 Hour',science:'The craving cycle has peaked and passed.',pts:15,icon:'\u{23F0}'},
+  {id:'m3h',hrs:3,name:'3 Hours',science:'Your body is already adjusting its chemistry.',pts:20,icon:'\u{1F4AA}'},
+  {id:'m6h',hrs:6,name:'6 Hours',science:'Nicotine fully cleared from your bloodstream. Heart rate normalizing.',pts:30,icon:'\u{2764}'},
+  {id:'m12h',hrs:12,name:'12 Hours',science:'Carbon monoxide levels dropped to normal. Oxygen up.',pts:40,icon:'\u{1F32C}'},
+  {id:'m24h',hrs:24,name:'Full Day',science:'REM sleep cycles starting to restore. First real dreams.',pts:75,icon:'\u{1F319}'},
+  {id:'m48h',hrs:48,name:'48 Hours',science:'Nerve endings regenerating. Taste and smell sharpening.',pts:100,icon:'\u{2728}'},
+  {id:'m72h',hrs:72,name:'3 Days',science:'Dopamine receptor density measurably increasing (Volkow et al.).',pts:125,icon:'\u{1F9E0}'},
+  {id:'m1w',hrs:168,name:'1 Week',science:'Testosterone peaks at 145.7% of baseline (Jiang et al.).',pts:200,icon:'\u{1F525}'},
+  {id:'m2w',hrs:336,name:'2 Weeks',science:'Prefrontal cortex regaining impulse control.',pts:300,icon:'\u{1F3AF}'},
+  {id:'m1m',hrs:720,name:'1 Month',science:'Lung function up 30%. Dopamine baseline fully reset.',pts:500,icon:'\u{1F451}'},
+];
+// Trigger categories for "I slipped" logging
+const TRIGGER_CATS = [
+  'Boredom','Stress / Anxiety','After a meal','Waking up','Social pressure',
+  'Difficult conversation','Habit / routine','Emotional pain','Celebration','Just because',
+];
 const DAILY_QUESTS = [
   {id:'noon',name:'No weed or vape until noon',pts:25},
   {id:'2pm',name:'No weed or vape until 2 PM',pts:50},
@@ -825,6 +960,7 @@ const DAILY_QUESTS = [
   {id:'driving',name:'No smoking while driving',pts:20},
   {id:'aftermeal',name:'Skipped the after-meal hit',pts:30},
   {id:'errands',name:'Ran errands without hitting it',pts:25},
+  {id:'sleep-goal',name:'Hit my sleep goal',pts:30},
 ];
 const ACTIVITY_QUESTS = [
   {id:'walk',name:'Went for a walk instead',pts:20},
@@ -835,6 +971,7 @@ const ACTIVITY_QUESTS = [
   {id:'cooked',name:'Cooked a meal',pts:15},
   {id:'cleaned',name:'Cleaned / was productive',pts:15},
   {id:'creative',name:'Did something creative',pts:20},
+  {id:'cold',name:'Cold exposure (30+ seconds)',pts:200},
 ];
 const CONNECTION_QUESTS = [
   {id:'conn-redirect',name:'Chose my partner over a craving',pts:25},
@@ -843,6 +980,7 @@ const CONNECTION_QUESTS = [
   {id:'conn-hug',name:'2-minute close hug',pts:25},
   {id:'conn-deeper',name:'Asked a Go Deeper question',pts:35},
   {id:'conn-coreg',name:'Co-regulation activity together',pts:30},
+  {id:'conn-gratitude',name:'Wrote a gratitude entry',pts:25},
 ];
 const DEEPER_QUESTIONS = [
   "When do you feel most loved by me?",
@@ -880,12 +1018,14 @@ function sfxFullService(){if(muted)return;const ctx=ensureAudio(),now=ctx.curren
 function sfxToast(){if(muted)return;const ctx=ensureAudio(),now=ctx.currentTime;const o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(600,now);o.frequency.exponentialRampToValueAtTime(900,now+0.06);const g=makeGain(ctx,0.003,0.15,0.08,now);o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+0.1);}
 function sfxTap(){if(muted)return;const ctx=ensureAudio(),now=ctx.currentTime;const s=ctx.createBufferSource();s.buffer=noiseBuffer(ctx,0.015);const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=4000;bp.Q.value=1;const g=makeGain(ctx,0.001,0.08,0.012,now);s.connect(bp);bp.connect(g);g.connect(ctx.destination);s.start(now);s.stop(now+0.02);}
 function sfxStreakStart(){if(muted)return;const ctx=ensureAudio(),now=ctx.currentTime;const m=ctx.createGain();m.gain.value=0.25;m.connect(ctx.destination);const o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(300,now);o.frequency.exponentialRampToValueAtTime(800,now+0.15);const g=makeGain(ctx,0.005,0.4,0.2,now);o.connect(g);g.connect(m);o.start(now);o.stop(now+0.25);const o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=1200;const g2=makeGain(ctx,0.005,0.2,0.3,now+0.12);o2.connect(g2);g2.connect(m);o2.start(now+0.12);o2.stop(now+0.5);}
+// Crit sound: a rising arpeggio with shimmer
+function sfxCrit(){if(muted)return;const ctx=ensureAudio(),now=ctx.currentTime;const m=ctx.createGain();m.gain.value=0.3;m.connect(ctx.destination);[660,880,1100,1320,1760].forEach((f,i)=>{const t=now+i*0.06;const o=ctx.createOscillator();o.type='sine';o.frequency.value=f;const g=makeGain(ctx,0.005,0.3,0.4-i*0.05,t);o.connect(g);g.connect(m);o.start(t);o.stop(t+0.5);});const st=now+0.25;const s=ctx.createBufferSource();s.buffer=noiseBuffer(ctx,0.15);const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=8000;const gs=makeGain(ctx,0.01,0.1,0.15,st);s.connect(hp);hp.connect(gs);gs.connect(m);s.start(st);s.stop(st+0.2);}
 const muteBtn=document.getElementById('mute-toggle');
 muteBtn.addEventListener('click',()=>{muted=!muted;muteBtn.innerHTML=muted?'&#128263;':'&#128266;';sfxTap();});
 let state=loadState();
-function defaultState(){return{name:'',points:0,completedQuests:[],completedActivities:[],completedConnections:[],streakStart:null,bestStreak:0,totalQuestsCompleted:0,rollHistory:[],customRewards:[],offerings:[],cravings:[],today:todayKey(),weekLog:{},mode:'spicy',tipIndex:0,bonus75:false,bonus100:false,surfCount:0};}
+function defaultState(){return{name:'',points:0,completedQuests:[],completedActivities:[],completedConnections:[],streakStart:null,bestStreak:0,totalQuestsCompleted:0,rollHistory:[],customRewards:[],offerings:[],cravings:[],today:todayKey(),weekLog:{},mode:'spicy',tipIndex:0,bonus75:false,bonus100:false,surfCount:0,earnedMilestones:[],triggerLog:[],gratitudeLog:[],sleepGoal:null,ifThenPlans:[]};}
 function todayKey(){return new Date().toISOString().slice(0,10);}
-function loadState(){try{const raw=localStorage.getItem('smokefree_v3');if(raw){const s=JSON.parse(raw);if(!s.mode)s.mode='spicy';if(typeof s.tipIndex!=='number')s.tipIndex=0;if(!s.offerings){s.offerings=s.customRewards?[...s.customRewards]:[];}if(!s.cravings)s.cravings=[];if(!s.completedConnections)s.completedConnections=[];if(typeof s.bonus75==='undefined')s.bonus75=false;if(typeof s.bonus100==='undefined')s.bonus100=false;if(typeof s.surfCount!=='number')s.surfCount=0;if(s.today!==todayKey()){saveDayToLog(s);s.completedQuests=[];s.completedActivities=[];s.completedConnections=[];s.bonus75=false;s.bonus100=false;s.today=todayKey();}return s;}}catch(e){}return defaultState();}
+function loadState(){try{const raw=localStorage.getItem('smokefree_v3');if(raw){const s=JSON.parse(raw);if(!s.mode)s.mode='spicy';if(typeof s.tipIndex!=='number')s.tipIndex=0;if(!s.offerings){s.offerings=s.customRewards?[...s.customRewards]:[];}if(!s.cravings)s.cravings=[];if(!s.completedConnections)s.completedConnections=[];if(typeof s.bonus75==='undefined')s.bonus75=false;if(typeof s.bonus100==='undefined')s.bonus100=false;if(typeof s.surfCount!=='number')s.surfCount=0;if(!s.earnedMilestones)s.earnedMilestones=[];if(!s.triggerLog)s.triggerLog=[];if(!s.gratitudeLog)s.gratitudeLog=[];if(typeof s.sleepGoal==='undefined')s.sleepGoal=null;if(!s.ifThenPlans)s.ifThenPlans=[];if(s.today!==todayKey()){saveDayToLog(s);s.completedQuests=[];s.completedActivities=[];s.completedConnections=[];s.bonus75=false;s.bonus100=false;s.today=todayKey();}return s;}}catch(e){}return defaultState();}
 function saveDayToLog(s){if(!s.weekLog)s.weekLog={};const qc=(s.completedQuests||[]).length+(s.completedActivities||[]).length+(s.completedConnections||[]).length;s.weekLog[s.today]={pts:calcDayPoints(s),quests:qc,grade:calcGrade(qc)};const keys=Object.keys(s.weekLog).sort();while(keys.length>30)delete s.weekLog[keys.shift()];}
 function calcDayPoints(s){let p=0;(s.completedQuests||[]).forEach(id=>{const q=DAILY_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});(s.completedActivities||[]).forEach(id=>{const q=ACTIVITY_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});(s.completedConnections||[]).forEach(id=>{const q=CONNECTION_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});return p;}
 function calcGrade(n){if(n>=10)return'A+';if(n>=8)return'A';if(n>=6)return'B+';if(n>=4)return'B';if(n>=3)return'C+';if(n>=2)return'C';if(n>=1)return'D';return'F';}
@@ -894,6 +1034,22 @@ function saveState(){if(!state.weekLog)state.weekLog={};const n=state.completedQ
 function getMode(){return state.mode||'spicy';}
 function getModeContent(){return CONTENT[getMode()];}
 function getTips(){return getMode()==='spicy'?TIPS_SPICY:TIPS_FUN;}
+// Critical hit system: 20% chance to double points
+function critCheck(basePts){
+  if(Math.random()<0.2){
+    return{pts:basePts*2,isCrit:true,bonus:basePts};
+  }
+  return{pts:basePts,isCrit:false,bonus:0};
+}
+function showCritPopup(bonus){
+  const el=document.createElement('div');
+  el.className='crit-popup';
+  el.textContent='CRITICAL! +'+bonus;
+  el.style.left=(window.innerWidth/2-60)+'px';
+  el.style.top=(window.innerHeight/2-60)+'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),1800);
+}
 const modeFunBtn=document.getElementById('mode-fun'),modeSpicyBtn=document.getElementById('mode-spicy');
 function updateModeUI(){modeFunBtn.className='mode-btn'+(getMode()==='fun'?' active-fun':'');modeSpicyBtn.className='mode-btn'+(getMode()==='spicy'?' active-spicy':'');}
 modeFunBtn.addEventListener('click',()=>{state.mode='fun';saveState();sfxTap();updateModeUI();renderTip();renderTiers();});
@@ -908,23 +1064,251 @@ document.getElementById('setup-name').addEventListener('keydown',e=>{if(e.key===
 function showApp(){setupScreen.style.display='none';mainApp.style.display='block';document.getElementById('mute-toggle').style.display='block';document.getElementById('greeting').textContent=`Keep going, ${state.name}!`;updateModeUI();renderAll();startStreakTimer();}
 document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{sfxTap();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');});});
 function checkNewDay(){if(state.today!==todayKey()){saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.completedConnections=[];state.bonus75=false;state.bonus100=false;state.today=todayKey();saveState();}}
-function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();}
+function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();renderMilestones();renderTriggerStats();renderIfThenPlans();renderGratitudeLog();renderSleepUI();showRandomIfThen();}
 function renderStats(){document.getElementById('stat-points').textContent=state.points;const rp=document.getElementById('roller-points');if(rp)rp.textContent=state.points;document.getElementById('stat-quests').textContent=state.totalQuestsCompleted;const h=Math.floor(state.bestStreak/3600),m=Math.floor((state.bestStreak%3600)/60);document.getElementById('stat-best').textContent=h>0?`${h}h${m>0?m+'m':''}`:`${m}m`;}
 function renderGrade(){const n=state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length;const grade=calcGrade(n),color=gradeColor(grade);const b=document.getElementById('grade-badge');b.textContent=grade;b.style.borderColor=color;b.style.color=color;b.style.background=color+'18';b.style.boxShadow=`0 0 20px ${color}33`;}
 function getQuestArr(type){return type==='quest'?state.completedQuests:type==='activity'?state.completedActivities:(state.completedConnections||[]);}
 function buildQuestItem(q,type){const done=getQuestArr(type).includes(q.id);const el=document.createElement('div');el.className=`quest-item${done?' completed':''}`;el.dataset.qid=q.id;el.innerHTML=`<div class="quest-check">${done?'&#10003;':''}</div><div class="quest-info"><div class="quest-name">${q.name}</div></div><div class="quest-pts">+${q.pts}</div>`;el.addEventListener('click',()=>toggleQuest(q,type));return el;}
-function renderQuests(){const list=document.getElementById('quest-list');list.innerHTML='';DAILY_QUESTS.forEach(q=>list.appendChild(buildQuestItem(q,'quest')));}
+function renderQuests(){const list=document.getElementById('quest-list');list.innerHTML='';DAILY_QUESTS.forEach(q=>{
+  // Skip sleep-goal quest if no sleep goal is set
+  if(q.id==='sleep-goal'&&!state.sleepGoal)return;
+  list.appendChild(buildQuestItem(q,'quest'));
+});}
 function renderActivities(){const list=document.getElementById('activity-list');list.innerHTML='';ACTIVITY_QUESTS.forEach(q=>list.appendChild(buildQuestItem(q,'activity')));}
 function renderConnections(){const list=document.getElementById('connection-list');list.innerHTML='';CONNECTION_QUESTS.forEach(q=>list.appendChild(buildQuestItem(q,'connection')));}
 function renderDopaMeter(){const fill=document.getElementById('dopa-fill'),status=document.getElementById('dopa-status'),mult=document.getElementById('dopa-mult');if(!state.streakStart){fill.style.width='4%';fill.style.background='var(--red)';status.textContent='Start a streak to begin';mult.textContent='';return;}const hrs=(Date.now()-new Date(state.streakStart).getTime())/3600000;let pct,color,label,mx;if(hrs<1){pct=5;color='#e05050';label='Recalibrating...';mx='0.5x';}else if(hrs<6){pct=10+((hrs-1)/5)*20;color='#e08040';label='Pushing through';mx='0.7x';}else if(hrs<12){pct=30+((hrs-6)/6)*30;color='#f0c040';label='Starting to feel it';mx='1.0x';}else if(hrs<24){pct=60+((hrs-12)/12)*25;color='#90c8c8';label='Getting sharper';mx='1.5x';}else if(hrs<48){pct=85+((hrs-24)/24)*10;color='#50c878';label='Amplified';mx='2.0x';}else{pct=98;color='var(--gold)';label='Everything hits different';mx='3.0x';}fill.style.width=Math.min(pct,98)+'%';fill.style.background=color;status.textContent=label;mult.textContent=mx+' sensitivity';}
 function renderBonus(){const total=DAILY_QUESTS.length+ACTIVITY_QUESTS.length+CONNECTION_QUESTS.length;const done=state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length;const pct=done/total;const b75=document.getElementById('bonus-75'),b100=document.getElementById('bonus-100');b75.classList.toggle('visible',pct>=0.75&&!state.bonus75&&pct<1);b100.classList.toggle('visible',pct>=1&&!state.bonus100);if(pct>=0.75&&!state.bonus75){state.bonus75=true;state.points+=50;saveState();renderStats();showToast('75% Complete! +50 bonus points!','points');miniConfetti();}if(pct>=1&&!state.bonus100){state.bonus100=true;state.points+=100;saveState();renderStats();showToast('PERFECT DAY! +100 bonus points!','points');bigConfetti();}}
+// Milestone rendering
+function renderMilestones(){
+  const grid=document.getElementById('milestone-grid');grid.innerHTML='';
+  const hrs=state.streakStart?(Date.now()-new Date(state.streakStart).getTime())/3600000:0;
+  MILESTONES.forEach(ms=>{
+    const earned=(state.earnedMilestones||[]).includes(ms.id);
+    const reachable=hrs>=ms.hrs;
+    const el=document.createElement('div');
+    el.className='milestone-badge'+(earned?' earned':(!reachable?' locked':''));
+    el.innerHTML=`<div class="m-icon">${ms.icon}</div><div class="m-name">${ms.name}</div><div class="m-science">${ms.science}</div><div class="m-pts">${earned?'Earned! ':''} +${ms.pts} pts</div>`;
+    grid.appendChild(el);
+  });
+}
+// Check milestones during streak timer
+function checkMilestones(){
+  if(!state.streakStart)return;
+  const hrs=(Date.now()-new Date(state.streakStart).getTime())/3600000;
+  let earned=false;
+  MILESTONES.forEach(ms=>{
+    if(hrs>=ms.hrs&&!(state.earnedMilestones||[]).includes(ms.id)){
+      state.earnedMilestones.push(ms.id);
+      const cr=critCheck(ms.pts);
+      state.points+=cr.pts;
+      earned=true;
+      saveState();
+      if(cr.isCrit){
+        sfxCrit();showCritPopup(cr.bonus);
+        showToast(`${ms.icon} ${ms.name} — CRIT! +${cr.pts} pts!`,'crit');
+      }else{
+        sfxJackpot();
+        showToast(`${ms.icon} ${ms.name} — +${ms.pts} pts!`,'points');
+      }
+      miniConfetti();
+      showPointsPopup(`+${cr.pts}`);
+    }
+  });
+  if(earned){renderStats();renderMilestones();}
+}
 function updateQuestItem(questId,type){const list=document.getElementById(type==='quest'?'quest-list':type==='activity'?'activity-list':'connection-list');const quests=type==='quest'?DAILY_QUESTS:type==='activity'?ACTIVITY_QUESTS:CONNECTION_QUESTS;const el=list.querySelector(`[data-qid="${questId}"]`);if(!el)return;const q=quests.find(x=>x.id===questId);if(!q)return;const done=getQuestArr(type).includes(q.id);el.className=`quest-item${done?' completed':''}`;el.querySelector('.quest-check').innerHTML=done?'&#10003;':'';}
-function toggleQuest(quest,type){const arr=getQuestArr(type);const idx=arr.indexOf(quest.id);if(idx>=0){arr.splice(idx,1);state.points=Math.max(0,state.points-quest.pts);state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);sfxQuestUndo();}else{arr.push(quest.id);state.points+=quest.pts;state.totalQuestsCompleted++;sfxQuestComplete();miniConfetti();showPointsPopup(`+${quest.pts}`);}saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();if(quest.id==='conn-deeper'&&arr.includes(quest.id)){const dq=document.getElementById('deeper-q');dq.textContent='"'+DEEPER_QUESTIONS[Math.floor(Math.random()*DEEPER_QUESTIONS.length)]+'"';dq.classList.add('visible');}else if(quest.id==='conn-deeper'){document.getElementById('deeper-q').classList.remove('visible');}}
-function startStreakTimer(){if(streakInterval)clearInterval(streakInterval);streakInterval=setInterval(()=>{updateStreakDisplay();renderDopaMeter();},1000);updateStreakDisplay();renderDopaMeter();}
+function toggleQuest(quest,type){
+  // Special: gratitude quest opens the gratitude form
+  if(quest.id==='conn-gratitude'){
+    const arr=getQuestArr(type);
+    if(arr.includes(quest.id)){
+      arr.splice(arr.indexOf(quest.id),1);
+      state.points=Math.max(0,state.points-quest.pts);
+      state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);
+      sfxQuestUndo();
+      saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
+      return;
+    }
+    openGratitudeForm();
+    return;
+  }
+  const arr=getQuestArr(type);
+  const idx=arr.indexOf(quest.id);
+  if(idx>=0){arr.splice(idx,1);state.points=Math.max(0,state.points-quest.pts);state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);sfxQuestUndo();}
+  else{
+    arr.push(quest.id);
+    const cr=critCheck(quest.pts);
+    state.points+=cr.pts;
+    state.totalQuestsCompleted++;
+    if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(`CRITICAL HIT! +${cr.pts} pts!`,'crit');showPointsPopup(`CRIT +${cr.pts}`);}
+    else{sfxQuestComplete();miniConfetti();showPointsPopup(`+${cr.pts}`);}
+  }
+  saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
+  if(quest.id==='conn-deeper'&&arr.includes(quest.id)){const dq=document.getElementById('deeper-q');dq.textContent='"'+DEEPER_QUESTIONS[Math.floor(Math.random()*DEEPER_QUESTIONS.length)]+'"';dq.classList.add('visible');}else if(quest.id==='conn-deeper'){document.getElementById('deeper-q').classList.remove('visible');}
+}
+function startStreakTimer(){if(streakInterval)clearInterval(streakInterval);streakInterval=setInterval(()=>{updateStreakDisplay();renderDopaMeter();checkMilestones();},1000);updateStreakDisplay();renderDopaMeter();}
 function updateStreakDisplay(){const el=document.getElementById('streak-time'),sb=document.getElementById('streak-start'),rb=document.getElementById('streak-reset');if(!state.streakStart){el.textContent='00:00:00';sb.style.display='';rb.style.display='none';return;}sb.style.display='none';rb.style.display='';const elapsed=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);el.textContent=`${String(Math.floor(elapsed/3600)).padStart(2,'0')}:${String(Math.floor((elapsed%3600)/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;if(elapsed>state.bestStreak)state.bestStreak=elapsed;}
 function renderStreak(){updateStreakDisplay();}
-document.getElementById('streak-start').addEventListener('click',()=>{state.streakStart=new Date().toISOString();saveState();sfxStreakStart();showToast('Clean streak started! You got this.','points');updateStreakDisplay();});
-document.getElementById('streak-reset').addEventListener('click',()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}state.streakStart=null;saveState();renderAll();showToast('No worries — one slip doesn\'t erase progress. Go again.');});
+document.getElementById('streak-start').addEventListener('click',()=>{state.streakStart=new Date().toISOString();state.earnedMilestones=[];saveState();sfxStreakStart();showToast('Clean streak started! You got this.','points');updateStreakDisplay();renderMilestones();});
+// "I slipped" opens trigger logging modal instead of immediate reset
+document.getElementById('streak-reset').addEventListener('click',()=>{openTriggerModal();});
+// Trigger modal logic
+function openTriggerModal(){
+  const overlay=document.getElementById('trigger-overlay');
+  const opts=document.getElementById('trigger-options');
+  opts.innerHTML='';
+  TRIGGER_CATS.forEach(cat=>{
+    const btn=document.createElement('button');
+    btn.className='trigger-opt';
+    btn.textContent=cat;
+    btn.addEventListener('click',()=>{
+      logTriggerAndReset(cat);
+      overlay.classList.remove('visible');
+    });
+    opts.appendChild(btn);
+  });
+  // Skip option
+  const skip=document.createElement('button');
+  skip.className='trigger-opt';
+  skip.style.borderColor='var(--chalk-dim)';skip.style.color='var(--chalk-dim)';
+  skip.textContent='Skip — just reset';
+  skip.addEventListener('click',()=>{
+    logTriggerAndReset(null);
+    overlay.classList.remove('visible');
+  });
+  opts.appendChild(skip);
+  overlay.classList.add('visible');
+}
+function logTriggerAndReset(trigger){
+  if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}
+  if(trigger){
+    state.triggerLog.push({trigger:trigger,date:new Date().toISOString()});
+    if(state.triggerLog.length>200)state.triggerLog=state.triggerLog.slice(-200);
+  }
+  state.streakStart=null;
+  state.earnedMilestones=[];
+  saveState();
+  renderAll();
+  if(trigger){showToast('Logged: '+trigger+'. Go again — you got this.');}
+  else{showToast('No worries — one slip doesn\'t erase progress. Go again.');}
+}
+// Gratitude form logic
+function openGratitudeForm(){
+  document.getElementById('grat-title').value='';
+  document.getElementById('grat-short').value='';
+  document.getElementById('grat-long').value='';
+  document.getElementById('gratitude-overlay').classList.add('visible');
+}
+document.getElementById('grat-save').addEventListener('click',()=>{
+  const title=document.getElementById('grat-title').value.trim();
+  if(!title){showToast('Give it a title!');return;}
+  const short=document.getElementById('grat-short').value.trim();
+  const long=document.getElementById('grat-long').value.trim();
+  state.gratitudeLog.push({title:title,short:short,long:long,date:new Date().toISOString()});
+  if(state.gratitudeLog.length>200)state.gratitudeLog=state.gratitudeLog.slice(-200);
+  // Complete the gratitude quest
+  const arr=state.completedConnections||[];
+  if(!arr.includes('conn-gratitude')){
+    arr.push('conn-gratitude');
+    const q=CONNECTION_QUESTS.find(x=>x.id==='conn-gratitude');
+    const cr=critCheck(q.pts);
+    state.points+=cr.pts;
+    state.totalQuestsCompleted++;
+    if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(`Gratitude logged — CRIT! +${cr.pts} pts!`,'crit');}
+    else{sfxQuestComplete();miniConfetti();showToast('Gratitude logged! +'+q.pts+' pts','points');}
+    showPointsPopup(`+${cr.pts}`);
+  }else{
+    sfxQuestComplete();showToast('Gratitude saved!');
+  }
+  saveState();
+  document.getElementById('gratitude-overlay').classList.remove('visible');
+  renderConnections();renderStats();renderGrade();renderWeekly();renderBonus();renderGratitudeLog();
+});
+document.getElementById('grat-cancel').addEventListener('click',()=>{
+  document.getElementById('gratitude-overlay').classList.remove('visible');
+});
+function renderGratitudeLog(){
+  const list=document.getElementById('gratitude-log-list');list.innerHTML='';
+  if(!state.gratitudeLog||!state.gratitudeLog.length){
+    list.innerHTML='<p style="font-size:0.85rem;color:var(--chalk-dim);text-align:center;">No entries yet. Complete the gratitude quest to add one.</p>';
+    return;
+  }
+  const entries=[...state.gratitudeLog].reverse().slice(0,20);
+  entries.forEach(e=>{
+    const d=new Date(e.date);
+    const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const el=document.createElement('div');el.className='history-item';
+    el.innerHTML=`<div class="history-text"><strong style="color:var(--green-bright);">${e.title}</strong>${e.short?'<br><span style="font-size:0.8rem;">'+e.short+'</span>':''}${e.long?'<br><span style="font-size:0.75rem;color:var(--chalk-dim);">'+e.long+'</span>':''}</div><div class="history-date">${dateStr}</div>`;
+    list.appendChild(el);
+  });
+}
+// Trigger stats rendering
+function renderTriggerStats(){
+  const card=document.getElementById('trigger-stats-card');
+  const list=document.getElementById('trigger-stats');
+  if(!state.triggerLog||!state.triggerLog.length){card.style.display='none';return;}
+  card.style.display='';
+  const counts={};
+  state.triggerLog.forEach(e=>{counts[e.trigger]=(counts[e.trigger]||0)+1;});
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  list.innerHTML='';
+  sorted.forEach(([name,count])=>{
+    const el=document.createElement('div');el.className='trigger-stat';
+    el.innerHTML=`<span class="trigger-stat-name">${name}</span><span class="trigger-stat-count">${count}x</span>`;
+    list.appendChild(el);
+  });
+}
+// If-Then plans
+function renderIfThenPlans(){
+  const list=document.getElementById('ifthen-list');list.innerHTML='';
+  (state.ifThenPlans||[]).forEach((plan,i)=>{
+    const el=document.createElement('div');el.className='ifthen-item';
+    el.innerHTML=`<div class="ifthen-text"><span class="ifthen-trigger">If</span> ${plan.trigger} <span class="ifthen-action">then</span> ${plan.action}</div><button class="remove-btn">&times;</button>`;
+    el.querySelector('.remove-btn').addEventListener('click',()=>{state.ifThenPlans.splice(i,1);saveState();renderIfThenPlans();sfxTap();});
+    list.appendChild(el);
+  });
+}
+document.getElementById('add-ifthen').addEventListener('click',addIfThen);
+function addIfThen(){
+  const t=document.getElementById('ifthen-trigger').value.trim();
+  const a=document.getElementById('ifthen-action').value.trim();
+  if(!t||!a){showToast('Fill in both the trigger and the action.');return;}
+  state.ifThenPlans.push({trigger:t,action:a});
+  document.getElementById('ifthen-trigger').value='';
+  document.getElementById('ifthen-action').value='';
+  saveState();renderIfThenPlans();sfxQuestComplete();showToast('Plan added! Your brain now has a script for this.');
+}
+// Show a random if-then plan in the urge surf section
+function showRandomIfThen(){
+  const el=document.getElementById('surf-ifthen');
+  if(!state.ifThenPlans||!state.ifThenPlans.length){el.style.display='none';return;}
+  const plan=state.ifThenPlans[Math.floor(Math.random()*state.ifThenPlans.length)];
+  el.textContent='Your plan: If '+plan.trigger+', then '+plan.action;
+  el.style.display='';
+}
+// Sleep goal UI
+function renderSleepUI(){
+  const display=document.getElementById('sleep-display');
+  const setup=document.getElementById('sleep-setup');
+  if(state.sleepGoal){
+    display.style.display='flex';
+    setup.style.display='none';
+    document.getElementById('sleep-goal-text').textContent=state.sleepGoal+' hours / night';
+  }else{
+    display.style.display='none';
+    setup.style.display='block';
+  }
+}
+document.getElementById('sleep-save').addEventListener('click',()=>{
+  const hrs=parseInt(document.getElementById('sleep-hours-input').value,10);
+  if(isNaN(hrs)||hrs<4||hrs>12){showToast('Pick between 4 and 12 hours.');return;}
+  state.sleepGoal=hrs;saveState();renderSleepUI();renderQuests();sfxQuestComplete();showToast('Sleep goal set to '+hrs+' hours!','points');
+});
+document.getElementById('sleep-edit').addEventListener('click',()=>{
+  document.getElementById('sleep-display').style.display='none';
+  document.getElementById('sleep-setup').style.display='block';
+  document.getElementById('sleep-hours-input').value=state.sleepGoal||8;
+});
 function renderTiers(){const c=document.getElementById('roller-tiers');c.innerHTML='';const tiers=getModeContent().tiers;tiers.forEach(tier=>{const btn=document.createElement('button');btn.className=`tier-btn${selectedTier===tier.id?' selected':''}${tier.special?' fullservice':''}`;btn.disabled=state.points<tier.cost;btn.innerHTML=`<span>${tier.name}<br><small style="color:var(--chalk-dim)">${tier.desc}</small></span><span class="tier-cost">${tier.cost} pts</span>`;btn.addEventListener('click',()=>{sfxTap();selectedTier=tier.id;document.getElementById('slot-machine').classList.toggle('visible',tier.id!=='fullservice');renderTiers();updateRollBtn();});c.appendChild(btn);});}
 function updateRollBtn(){const btn=document.getElementById('roll-btn');const tiers=getModeContent().tiers;const tier=tiers.find(t=>t.id===selectedTier);if(!tier){btn.disabled=true;btn.textContent='SELECT A TIER';return;}const mc=getModeContent();if(tier.id==='fullservice'){btn.disabled=state.points<tier.cost||isRolling;btn.textContent=isRolling?'ROLLING...':`CLAIM ${mc.fullserviceTitle} (-${tier.cost} pts)`;return;}btn.disabled=state.points<tier.cost||isRolling;btn.textContent=isRolling?'ROLLING...':`PULL THE LEVER (-${tier.cost} pts)`;}
 document.getElementById('roll-btn').addEventListener('click',doRoll);
@@ -1006,8 +1390,10 @@ function completeSurf(){
   document.getElementById('surf-active').classList.remove('visible');
   document.getElementById('surf-start').style.display='';
   const done=document.getElementById('surf-done');done.classList.add('visible');
-  state.points+=25;state.surfCount++;saveState();renderStats();
-  sfxQuestComplete();miniConfetti();showToast('Urge surfed! +25 pts','points');
+  const cr=critCheck(25);
+  state.points+=cr.pts;state.surfCount++;saveState();renderStats();
+  if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast('Urge surfed! CRIT +'+cr.pts+' pts','crit');}
+  else{sfxQuestComplete();miniConfetti();showToast('Urge surfed! +25 pts','points');}
   const task=PRODUCTIVE_TASKS[Math.floor(Math.random()*PRODUCTIVE_TASKS.length)];
   document.getElementById('surf-task').textContent='Still restless? Try: '+task;
 }

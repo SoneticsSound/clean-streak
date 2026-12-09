@@ -56,13 +56,14 @@ body::before {
   padding: 16px;
   padding-bottom: 100px;
 }
-.header { text-align: center; padding: 20px 0 10px; }
+.header { text-align: center; padding: 8px 0 10px; }
 .header h1 {
   font-family: 'Permanent Marker', cursive;
-  font-size: 1.8rem;
+  font-size: 1.5rem;
   color: var(--chalk);
   text-shadow: 2px 2px 4px var(--shadow);
   letter-spacing: 1px;
+  line-height: 1.2;
 }
 .header .subtitle { font-size: 0.9rem; color: var(--chalk-dim); margin-top: 4px; }
 .mode-toggle { display: flex; justify-content: center; gap: 0; margin: 10px 0 6px; }
@@ -312,7 +313,7 @@ html { scroll-behavior: smooth; }
   </div>
   <div id="main-app" style="display:none;">
     <div class="header">
-      <h1>Clean Streak Report Card</h1>
+      <h1>Clean Streak</h1>
       <div class="subtitle" id="greeting">Keep going, champ.</div>
     </div>
     <div class="mode-toggle">

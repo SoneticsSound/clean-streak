@@ -9,6 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1e3629">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -497,7 +500,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.6.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.7.0</p>
         </div>
       </div>
     </div>
@@ -814,6 +817,10 @@ function animateConfetti(){ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas
 setInterval(()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}});
 window.addEventListener('pagehide',()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}});
+// iOS Safari bfcache fix: force full reload when page is restored from back-forward cache
+window.addEventListener('pageshow',function(e){if(e.persisted){window.location.reload();}});
+// Re-initialize UI and streak timer when returning to the app (tab switch, app switch)
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&state.name){startStreakTimer();renderAll();}});
 if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});
   caches.keys().then(keys=>{keys.forEach(k=>caches.delete(k));});

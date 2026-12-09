@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1e3629">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<script>window.onerror=function(msg,url,line){document.getElementById('debug-box').style.display='block';document.getElementById('debug-box').textContent='JS ERROR line '+line+': '+msg;return false;};</script>
 <style>
 :root {
   --bg: #2a4a3a;
@@ -296,6 +297,7 @@ html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
+<div id="debug-box" style="display:none;position:fixed;top:40px;left:10px;right:10px;z-index:9999;background:red;color:white;padding:12px;border-radius:8px;font-family:monospace;font-size:12px;word-break:break-all;"></div>
 <canvas id="confetti"></canvas>
 <button class="mute-toggle" id="mute-toggle" title="Toggle sound">&#128266;</button>
 <div class="toast" id="toast"></div>
@@ -497,7 +499,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.5.2</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.5.3</p>
         </div>
       </div>
     </div>
@@ -817,6 +819,10 @@ window.addEventListener('pagehide',()=>{if(state.streakStart){const e=Math.floor
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();}).catch(()=>{});
 }
+document.getElementById('debug-box').style.display='block';
+document.getElementById('debug-box').textContent='JS OK | v1.5.3 | Tips: '+getTips().length+' | Tap anywhere to dismiss';
+document.getElementById('debug-box').style.background='#2a6';
+document.getElementById('debug-box').addEventListener('click',function(){this.style.display='none';});
 </script>
 </body>
 </html>

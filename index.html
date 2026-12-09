@@ -500,7 +500,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.8.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.8.2</p>
         </div>
       </div>
     </div>
@@ -513,8 +513,15 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 <script>
+// Global error catcher — shows red banner with the error so we can debug on iOS
+window.onerror=function(msg,src,line,col,err){
+  var d=document.createElement('div');
+  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#e00;color:#fff;padding:12px 8px;font:bold 13px/1.4 monospace;word-break:break-all;';
+  d.textContent='JS ERROR line '+line+': '+msg;
+  document.body.appendChild(d);
+};
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='1.8.0';
+var APP_VERSION='1.8.2';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 const TIPS_SPICY = [
   "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
@@ -819,17 +826,16 @@ function createParticle(){const cols=['#f0c040','#ff6b9d','#50c878','#e05050','#
 function animateConfetti(){ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.05;p.rot+=p.rotV;p.life-=0.008;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);ctx.restore();});particles=particles.filter(p=>p.life>0&&p.y<confettiCanvas.height+20);if(particles.length>0)requestAnimationFrame(animateConfetti);}
 // Save streak progress every 30s while running
 setInterval(()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}},30000);
-// Track when page was last hidden so we can detect stale/frozen state on return
-let _hiddenAt=0;
-function _saveOnHide(){if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}saveState();_hiddenAt=Date.now();}
+// Save state when page is hidden (app switch, tab switch, close)
+function _saveOnHide(){if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}saveState();}
+// ALWAYS force full reload when returning to the app — no soft re-render
+// iOS Safari breaks touch handlers and timers on ANY app switch
+let _wasHidden=false;
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='hidden'){_saveOnHide();}
-  // When returning after being frozen >3s, force full reload to get clean JS state
-  // This fixes iOS Safari killing timers and touch handlers when app is suspended
-  else if(document.visibilityState==='visible'){if(_hiddenAt&&(Date.now()-_hiddenAt)>3000){window.location.reload();}else if(state.name){startStreakTimer();renderAll();}}
+  if(document.visibilityState==='hidden'){_wasHidden=true;_saveOnHide();}
+  else if(document.visibilityState==='visible'&&_wasHidden){window.location.reload();}
 });
 window.addEventListener('pagehide',_saveOnHide);
-// iOS Safari bfcache: always reload if page was restored from back-forward cache
 window.addEventListener('pageshow',function(e){if(e.persisted){window.location.reload();}});
 if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});

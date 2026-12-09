@@ -500,7 +500,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.8.2</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.8.3</p>
         </div>
       </div>
     </div>
@@ -521,7 +521,7 @@ window.onerror=function(msg,src,line,col,err){
   document.body.appendChild(d);
 };
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='1.8.2';
+var APP_VERSION='1.8.3';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 const TIPS_SPICY = [
   "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
@@ -753,7 +753,7 @@ modeSpicyBtn.addEventListener('click',()=>{state.mode='spicy';saveState();sfxTap
 function renderTip(){const tips=getTips();const idx=state.tipIndex%tips.length;document.getElementById('tip-text').textContent=tips[idx];document.getElementById('tip-number').textContent=`${idx+1} / ${tips.length}`;}
 document.getElementById('tip-card').addEventListener('click',()=>{state.tipIndex=(state.tipIndex+1)%getTips().length;saveState();sfxTap();renderTip();});
 const setupScreen=document.getElementById('setup-screen'),mainApp=document.getElementById('main-app');
-let selectedTier=null,isRolling=false;
+let selectedTier=null,isRolling=false,streakInterval=null;
 if(state.name)showApp();else{setupScreen.style.display='flex';mainApp.style.display='none';}
 document.getElementById('setup-go').addEventListener('click',()=>{const name=document.getElementById('setup-name').value.trim();if(!name)return;state.name=name;saveState();showApp();});
 document.getElementById('setup-name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('setup-go').click();});
@@ -767,7 +767,6 @@ function renderQuests(){const list=document.getElementById('quest-list');list.in
 function renderActivities(){const list=document.getElementById('activity-list');list.innerHTML='';ACTIVITY_QUESTS.forEach(q=>list.appendChild(buildQuestItem(q,'activity')));}
 function updateQuestItem(questId,type){const list=document.getElementById(type==='quest'?'quest-list':'activity-list');const quests=type==='quest'?DAILY_QUESTS:ACTIVITY_QUESTS;const el=list.querySelector(`[data-qid="${questId}"]`);if(!el)return;const q=quests.find(x=>x.id===questId);if(!q)return;const done=(type==='quest'?state.completedQuests:state.completedActivities).includes(q.id);el.className=`quest-item${done?' completed':''}`;el.querySelector('.quest-check').innerHTML=done?'&#10003;':'';}
 function toggleQuest(quest,type){const arr=type==='quest'?state.completedQuests:state.completedActivities;const idx=arr.indexOf(quest.id);if(idx>=0){arr.splice(idx,1);state.points=Math.max(0,state.points-quest.pts);state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);sfxQuestUndo();}else{arr.push(quest.id);state.points+=quest.pts;state.totalQuestsCompleted++;sfxQuestComplete();miniConfetti();showPointsPopup(`+${quest.pts}`);}saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();}
-let streakInterval=null;
 function startStreakTimer(){if(streakInterval)clearInterval(streakInterval);streakInterval=setInterval(updateStreakDisplay,1000);updateStreakDisplay();}
 function updateStreakDisplay(){const el=document.getElementById('streak-time'),sb=document.getElementById('streak-start'),rb=document.getElementById('streak-reset');if(!state.streakStart){el.textContent='00:00:00';sb.style.display='';rb.style.display='none';return;}sb.style.display='none';rb.style.display='';const elapsed=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);el.textContent=`${String(Math.floor(elapsed/3600)).padStart(2,'0')}:${String(Math.floor((elapsed%3600)/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;if(elapsed>state.bestStreak)state.bestStreak=elapsed;}
 function renderStreak(){updateStreakDisplay();}

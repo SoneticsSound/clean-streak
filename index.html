@@ -422,7 +422,7 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> I'm Craving</div>
-        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Things you'd love done to you. When rolled, direction locks to "You receive" and location becomes "Their choice."</p>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Things you'd love done to you. When rolled, direction locks to "You get" and location becomes "Their choice."</p>
         <div id="cravings-list"></div>
         <div class="custom-input-row">
           <input type="text" class="custom-input" id="craving-input" placeholder="e.g. Back scratches, Worship..." maxlength="60" autocomplete="off">
@@ -500,7 +500,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.10.2</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.10.3</p>
         </div>
       </div>
     </div>
@@ -514,7 +514,7 @@ html { scroll-behavior: smooth; }
 </div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='1.10.2';
+var APP_VERSION='1.10.3';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 const TIPS_SPICY = [
   "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
@@ -649,8 +649,7 @@ const CONTENT = {
       'Eating Out','Fingering','Choking','Pinning Down','Face Grabbing','Biting',
       'Back Scratching','Ice Play','Being Tied Up','Body Shots','Slow Undressing',
       'Sitting on Face','Ear Licking','Play Wrestling','Whispering Fantasies',
-      'Naked Handstand','Naked Headstand','Naked Yoga','Naked Downward Dog',
-      'Naked Stretch Session','Naked Bridge Pose','Naked Splits'
+      'Naked Yoga Pose'
     ],
     settings: [
       'in Bed','in the Shower','on the Couch','on the Counter','Against the Wall',
@@ -705,7 +704,7 @@ const DURATIONS = {
   jackpot:['10 min','10 min','15 min','15 min','20 min','30 min'],
   fullservice:['All night'],
 };
-const DIRECTIONS = ['You give','You receive'];
+const DIRECTIONS = ['You give','You get'];
 const DAILY_QUESTS = [
   {id:'noon',name:'No weed or vape until noon',pts:25},
   {id:'2pm',name:'No weed or vape until 2 PM',pts:50},
@@ -787,7 +786,7 @@ function doRoll(){
   if(isRolling||!selectedTier)return;const mc=getModeContent();const tier=mc.tiers.find(t=>t.id===selectedTier);if(!tier||state.points<tier.cost)return;
   isRolling=true;state.points-=tier.cost;saveState();renderStats();updateRollBtn();
   document.getElementById('result-card').classList.remove('visible');document.getElementById('fs-result').classList.remove('visible');
-  if(tier.id==='fullservice'){sfxLeverPull();setTimeout(()=>{sfxFullService();bigConfetti();setTimeout(()=>bigConfetti(),400);setTimeout(()=>bigConfetti(),800);const opener=pick(mc.fsOpeners),detail=pick(mc.fsDetails),dir=pick(DIRECTIONS);const dirText=dir==='You receive'?`${state.name} receives. All. Night.`:`${state.name} gives. All. Night.`;document.getElementById('fs-crown').textContent=mc.fullserviceCrown;document.getElementById('fs-title').textContent=mc.fullserviceTitle;document.getElementById('fs-desc').textContent=`${opener} ${detail} ${dirText}`;document.getElementById('fs-result').classList.add('visible');const text=`${mc.fullserviceTitle} — ${dirText}`;const now2=new Date();const dateStr=now2.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+now2.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});state.rollHistory.unshift({text,date:dateStr,tier:tier.name});if(state.rollHistory.length>30)state.rollHistory.length=30;isRolling=false;saveState();renderHistory();renderTiers();updateRollBtn();},600);return;}
+  if(tier.id==='fullservice'){sfxLeverPull();setTimeout(()=>{sfxFullService();bigConfetti();setTimeout(()=>bigConfetti(),400);setTimeout(()=>bigConfetti(),800);const opener=pick(mc.fsOpeners),detail=pick(mc.fsDetails),dir=pick(DIRECTIONS);const dirText=dir==='You get'?`${state.name} gets it. All. Night.`:`${state.name} gives it. All. Night.`;document.getElementById('fs-crown').textContent=mc.fullserviceCrown;document.getElementById('fs-title').textContent=mc.fullserviceTitle;document.getElementById('fs-desc').textContent=`${opener} ${detail} ${dirText}`;document.getElementById('fs-result').classList.add('visible');const text=`${mc.fullserviceTitle} — ${dirText}`;const now2=new Date();const dateStr=now2.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+now2.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});state.rollHistory.unshift({text,date:dateStr,tier:tier.name});if(state.rollHistory.length>30)state.rollHistory.length=30;isRolling=false;saveState();renderHistory();renderTiers();updateRollBtn();},600);return;}
   sfxLeverPull();const durations=DURATIONS[tier.id];const intensities=mc.intensityWeights[tier.id];
   const customOffs=(state.offerings||[]).filter(r=>r.trim()).map(r=>({name:r,src:'offering'}));
   const customCravs=(state.cravings||[]).filter(r=>r.trim()).map(r=>({name:r,src:'craving'}));
@@ -796,7 +795,7 @@ function doRoll(){
   const fD=pick(durations),fAObj=pick(allActions),fA=fAObj.name;
   const isCustom=fAObj.src!=='builtin';
   const fL=isCustom?'Their choice':pick(mc.settings);
-  const fDir=fAObj.src==='offering'?'You give':fAObj.src==='craving'?'You receive':pick(DIRECTIONS);
+  const fDir=fAObj.src==='offering'?'You give':fAObj.src==='craving'?'You get':pick(DIRECTIONS);
   const fI=pick(intensities);
   const reelDefs=[{id:'reel-duration',pool:durations,final:fD},{id:'reel-action',pool:allActions.map(a=>a.name),final:fA},{id:'reel-location',pool:isCustom?['Their choice']:mc.settings,final:fL},{id:'reel-intensity',pool:mc.intensities,final:fI},{id:'reel-direction',pool:isCustom?[fDir]:DIRECTIONS,final:fDir}];
   reelDefs.forEach(rd=>{const r=document.getElementById(rd.id);r.classList.add('spinning');r.classList.remove('landed');});

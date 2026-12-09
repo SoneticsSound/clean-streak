@@ -1,0 +1,16 @@
+{
+  "name": "Clean Streak Report Card",
+  "short_name": "Clean Streak",
+  "description": "Track your clean streaks, complete daily quests, earn merit points, and roll reward lotteries together.",
+  "start_url": "/clean-streak/",
+  "scope": "/clean-streak/",
+  "display": "standalone",
+  "background_color": "#1e3629",
+  "theme_color": "#1e3629",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

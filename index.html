@@ -296,6 +296,15 @@ body::before {
 }
 #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
 html { scroll-behavior: smooth; }
+.changelog-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.7); z-index:9999; justify-content:center; align-items:center; padding:20px; }
+.changelog-overlay.visible { display:flex; }
+.changelog-box { background:var(--card); border:2px solid var(--accent); border-radius:16px; padding:24px 20px; max-width:360px; width:100%; max-height:70vh; overflow-y:auto; }
+.changelog-box h2 { font-family:'Permanent Marker',cursive; color:var(--accent); font-size:1.2rem; margin:0 0 4px; }
+.changelog-box .cl-version { font-family:'Inter',sans-serif; font-size:0.75rem; color:var(--gold); margin-bottom:14px; }
+.changelog-box ul { margin:0 0 16px; padding-left:18px; }
+.changelog-box li { font-family:'Patrick Hand',cursive; color:var(--chalk); font-size:0.95rem; line-height:1.5; margin-bottom:4px; }
+.changelog-box .cl-dismiss { display:block; width:100%; padding:10px; border:2px solid var(--accent); border-radius:10px; background:transparent; color:var(--accent); font-family:'Permanent Marker',cursive; font-size:1rem; cursor:pointer; }
+.changelog-box .cl-dismiss:active { background:rgba(255,107,157,0.15); }
 </style>
 </head>
 <body>
@@ -500,7 +509,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.10.3</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.11.0</p>
         </div>
       </div>
     </div>
@@ -512,10 +521,45 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 </div>
+<div class="changelog-overlay" id="changelog-overlay">
+  <div class="changelog-box">
+    <h2>What's New</h2>
+    <div class="cl-version" id="cl-version"></div>
+    <ul id="cl-notes"></ul>
+    <button class="cl-dismiss" id="cl-dismiss">Got it!</button>
+  </div>
+</div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='1.10.3';
+var APP_VERSION='1.11.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
+// Changelog — add new entries at the top, oldest at the bottom
+var CHANGELOG = [
+  { version:'1.11.0', notes:[
+    'Added "What\'s New" popup on each update',
+    'Rewards overhauled: 33 spicy actions including the Gluck Gluck, Naked Yoga Pose, Pinning Down, Ice Play & more',
+    'Settings replace body parts — in Bed, in the Shower, Against the Wall, etc.',
+    'Direction labels: "You give" / "You get"',
+    'Auto day reset — quests clear automatically at midnight',
+    'Fixed iOS Safari crash when leaving and returning to app',
+    'Auto-update: app refreshes itself when a new version deploys',
+  ]},
+];
+// Show changelog if user hasn't seen this version
+(function(){
+  var seen=localStorage.getItem('cs_last_seen_version');
+  if(seen===APP_VERSION)return;
+  var entry=CHANGELOG[0];
+  if(!entry)return;
+  document.getElementById('cl-version').textContent='v'+entry.version;
+  var ul=document.getElementById('cl-notes');
+  entry.notes.forEach(function(n){var li=document.createElement('li');li.textContent=n;ul.appendChild(li);});
+  document.getElementById('changelog-overlay').classList.add('visible');
+  document.getElementById('cl-dismiss').addEventListener('click',function(){
+    document.getElementById('changelog-overlay').classList.remove('visible');
+    localStorage.setItem('cs_last_seen_version',APP_VERSION);
+  });
+})();
 const TIPS_SPICY = [
   "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
   "Abstaining from porn increases dopamine receptor sensitivity. Real touch starts to feel electric again — every kiss, every graze registers deeper than it used to.",

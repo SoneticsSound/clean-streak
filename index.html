@@ -374,7 +374,7 @@ html { scroll-behavior: smooth; }
           <div class="reels">
             <div class="reel" id="reel-duration"><div class="reel-label">Duration</div><div class="reel-value">???</div></div>
             <div class="reel" id="reel-action"><div class="reel-label">Action</div><div class="reel-value">???</div></div>
-            <div class="reel" id="reel-location"><div class="reel-label">Location</div><div class="reel-value">???</div></div>
+            <div class="reel" id="reel-location"><div class="reel-label">Setting</div><div class="reel-value">???</div></div>
           </div>
           <div class="reels-row2">
             <div class="reel" id="reel-intensity"><div class="reel-label">Intensity</div><div class="reel-value">???</div></div>
@@ -500,7 +500,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.8.3</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.9.0</p>
         </div>
       </div>
     </div>
@@ -513,15 +513,8 @@ html { scroll-behavior: smooth; }
   </div>
 </div>
 <script>
-// Global error catcher — shows red banner with the error so we can debug on iOS
-window.onerror=function(msg,src,line,col,err){
-  var d=document.createElement('div');
-  d.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#e00;color:#fff;padding:12px 8px;font:bold 13px/1.4 monospace;word-break:break-all;';
-  d.textContent='JS ERROR line '+line+': '+msg;
-  document.body.appendChild(d);
-};
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='1.8.3';
+var APP_VERSION='1.9.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 const TIPS_SPICY = [
   "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
@@ -649,8 +642,8 @@ const TIPS_FUN = [
 ];
 const CONTENT = {
   spicy: {
-    actions: ['Kisses','Massage','Cuddles','Mouth','Breath','Lips','Touch','Scratches','Nibbles','Whispers'],
-    locations: ['Neck','Lips','Shoulders','Back','Ears','Hands','Chest','Stomach','Thighs','Feet','Arms','Forehead','Cheeks','Hips'],
+    actions: ['Kissing','Neck Kissing','Making Out','Oral','Stroking','Grinding','Massage','Edging','Lap Dance','Strip Tease','Dirty Talk','Spanking','Hair Pulling','Blindfolded Touch','Nipple Play','Body Worship'],
+    settings: ['in Bed','in the Shower','on the Couch','on the Counter','Against the Wall','on the Floor','in the Car','in the Doorway','on Their Lap','in the Dark','in the Closet','Bent Over'],
     intensities: ['Gentle','Soft','Slow','Firm','Eager','Teasing','Intense','Relentless','Rough','Aggressive','Fast','Sloppy','Desperate'],
     intensityWeights: {
       cheap:['Gentle','Gentle','Soft','Soft','Slow','Firm'],
@@ -670,8 +663,8 @@ const CONTENT = {
     ],
   },
   fun: {
-    actions: ['Cuddles','Back Rub','Foot Rub','Hair Play','Hand Hold','Hug','Forehead Kiss','Head Scratch','Cook For You','Pick the Movie'],
-    locations: ['Couch','Bed','Kitchen','Blanket Fort','Car Ride','Park Walk','Porch','Bath'],
+    actions: ['Cuddles','Back Rub','Foot Rub','Hair Play','Hand Holding','Bear Hug','Forehead Kisses','Head Scratch','Cooking Together','Movie Pick','Slow Dancing','Reading Aloud','Face Caressing','Spooning'],
+    settings: ['on the Couch','in Bed','in the Kitchen','in a Blanket Fort','on a Car Ride','at the Park','on the Porch','in the Bath','by the Window','on the Floor'],
     intensities: ['Gentle','Sweet','Cozy','Warm','Playful','Loving'],
     intensityWeights: {
       cheap:['Gentle','Gentle','Sweet','Sweet','Cozy','Warm'],
@@ -787,15 +780,15 @@ function doRoll(){
   const allActions=[...builtinActs,...customOffs,...customCravs];
   const fD=pick(durations),fAObj=pick(allActions),fA=fAObj.name;
   const isCustom=fAObj.src!=='builtin';
-  const fL=isCustom?'Their choice':pick(mc.locations);
+  const fL=isCustom?'Their choice':pick(mc.settings);
   const fDir=fAObj.src==='offering'?'You give':fAObj.src==='craving'?'You receive':pick(DIRECTIONS);
   const fI=pick(intensities);
-  const reelDefs=[{id:'reel-duration',pool:durations,final:fD},{id:'reel-action',pool:allActions.map(a=>a.name),final:fA},{id:'reel-location',pool:isCustom?['Their choice']:mc.locations,final:fL},{id:'reel-intensity',pool:mc.intensities,final:fI},{id:'reel-direction',pool:isCustom?[fDir]:DIRECTIONS,final:fDir}];
+  const reelDefs=[{id:'reel-duration',pool:durations,final:fD},{id:'reel-action',pool:allActions.map(a=>a.name),final:fA},{id:'reel-location',pool:isCustom?['Their choice']:mc.settings,final:fL},{id:'reel-intensity',pool:mc.intensities,final:fI},{id:'reel-direction',pool:isCustom?[fDir]:DIRECTIONS,final:fDir}];
   reelDefs.forEach(rd=>{const r=document.getElementById(rd.id);r.classList.add('spinning');r.classList.remove('landed');});
   const tickInt=setInterval(()=>{sfxReelTick();reelDefs.forEach(rd=>{const r=document.getElementById(rd.id);if(r.classList.contains('spinning'))r.querySelector('.reel-value').textContent=pick(rd.pool);});},80);
   reelDefs.forEach((rd,i)=>{setTimeout(()=>{const r=document.getElementById(rd.id);r.classList.remove('spinning');r.classList.add('landed');r.querySelector('.reel-value').textContent=rd.final;sfxReelLand();if(i===reelDefs.length-1){clearInterval(tickInt);setTimeout(()=>showResult(fD,fA,fL,fI,fDir,tier),300);}},600+i*350);});
 }
-function showResult(dur,act,loc,int2,dir,tier){isRolling=false;updateRollBtn();renderTiers();const text=`${dur} of ${int2} ${act} on ${loc} — ${dir}`;document.getElementById('result-text').textContent=text;document.getElementById('result-card').classList.add('visible');sfxJackpot();bigConfetti();const now2=new Date();const dateStr=now2.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+now2.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});state.rollHistory.unshift({text,date:dateStr,tier:tier.name});if(state.rollHistory.length>30)state.rollHistory.length=30;saveState();renderHistory();}
+function showResult(dur,act,loc,int2,dir,tier){isRolling=false;updateRollBtn();renderTiers();const text=`${dur} of ${int2} ${act} ${loc} — ${dir}`;document.getElementById('result-text').textContent=text;document.getElementById('result-card').classList.add('visible');sfxJackpot();bigConfetti();const now2=new Date();const dateStr=now2.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+now2.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});state.rollHistory.unshift({text,date:dateStr,tier:tier.name});if(state.rollHistory.length>30)state.rollHistory.length=30;saveState();renderHistory();}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
 function renderHistory(){const list=document.getElementById('history-list'),card=document.getElementById('history-card');if(!state.rollHistory.length){card.style.display='none';return;}card.style.display='';list.innerHTML='';state.rollHistory.forEach(item=>{const el=document.createElement('div');el.className='history-item';el.innerHTML=`<div class="history-text">${item.text}<br><small style="color:var(--chalk-dim)">${item.tier}</small></div><div class="history-date">${item.date}</div>`;list.appendChild(el);});}
 function renderCustom(){renderMenuList('offerings-list',state.offerings,'offerings');renderMenuList('cravings-list',state.cravings,'cravings');}

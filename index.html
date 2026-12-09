@@ -499,7 +499,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.5.3</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.6.0</p>
         </div>
       </div>
     </div>
@@ -817,10 +817,11 @@ setInterval(()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(s
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}});
 window.addEventListener('pagehide',()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}});
 if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();}).catch(()=>{});
+  navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});
+  caches.keys().then(keys=>{keys.forEach(k=>caches.delete(k));});
 }
 document.getElementById('debug-box').style.display='block';
-document.getElementById('debug-box').textContent='JS OK | v1.5.3 | Tips: '+getTips().length+' | Tap anywhere to dismiss';
+document.getElementById('debug-box').textContent='JS OK | v1.6.0 | Tips: '+getTips().length+' | Tap anywhere to dismiss';
 document.getElementById('debug-box').style.background='#2a6';
 document.getElementById('debug-box').addEventListener('click',function(){this.style.display='none';});
 </script>

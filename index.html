@@ -500,7 +500,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.10.1</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.10.2</p>
         </div>
       </div>
     </div>
@@ -514,7 +514,7 @@ html { scroll-behavior: smooth; }
 </div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='1.10.1';
+var APP_VERSION='1.10.2';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 const TIPS_SPICY = [
   "When the urge hits, text your partner something filthy instead. Turn the craving into anticipation for the real thing. That tension doesn’t disappear — it builds, and they feel it later.",
@@ -648,12 +648,15 @@ const CONTENT = {
       'Hair Pulling','Blindfolded Touch','Nipple Play','Body Worship','Throat Training',
       'Eating Out','Fingering','Choking','Pinning Down','Face Grabbing','Biting',
       'Back Scratching','Ice Play','Being Tied Up','Body Shots','Slow Undressing',
-      'Sitting on Face','Ear Licking','Play Wrestling','Whispering Fantasies'
+      'Sitting on Face','Ear Licking','Play Wrestling','Whispering Fantasies',
+      'Naked Handstand','Naked Headstand','Naked Yoga','Naked Downward Dog',
+      'Naked Stretch Session','Naked Bridge Pose','Naked Splits'
     ],
     settings: [
       'in Bed','in the Shower','on the Couch','on the Counter','Against the Wall',
       'on the Floor','in the Car','in the Doorway','on Their Lap','in the Dark',
-      'in the Closet','Bent Over','in Front of the Mirror','in the Hallway','Standing Up'
+      'in the Closet','Bent Over','in Front of the Mirror','in the Hallway','Standing Up',
+      'in the Living Room','in the Bedroom Doorway'
     ],
     intensities: ['Gentle','Soft','Slow','Firm','Eager','Teasing','Intense','Relentless','Rough','Aggressive','Fast','Sloppy','Desperate'],
     intensityWeights: {

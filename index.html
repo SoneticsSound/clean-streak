@@ -497,7 +497,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built with love by Kyle &amp; Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.4.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v1.5.0</p>
         </div>
       </div>
     </div>
@@ -569,6 +569,8 @@ const TIPS_SPICY = [
   "Intermittent fasting research shows that hunger and craving share neural pathways. If you’re used to eating or smoking on a schedule, breaking the schedule itself — not just the substance — weakens the loop.",
   "Couples who repair after conflict — who come back and reconnect instead of retreating — show the same neural patterns as people in addiction recovery. Repair is a skill, and it uses the same willpower muscle.",
   "The opposite of addiction isn’t sobriety — it’s connection. That’s not a bumper sticker; it’s from Dr. Gabor Maté’s clinical research. Every time you choose your partner over a craving, you’re proving it.",
+  "Your nervous system was shaped by your earliest relationships. If closeness felt unsafe growing up, your brain learned to self-soothe alone. Substances fill that gap. Choosing your partner instead teaches your brain a new pattern — slowly, but permanently.",
+  "Dopamine fasting isn’t about deprivation — it’s about recalibration. When you cut every shortcut for 48 hours, your baseline resets. Food tastes better, music hits harder, and your partner’s touch registers like it did at the beginning.",
 ];
 const TIPS_FUN = [
   "Breaking a habit rewires your brain’s reward system. After a few weeks, the things that actually matter — connection, laughter, rest — start feeling better than the habit ever did.",
@@ -630,6 +632,7 @@ const TIPS_FUN = [
   "Couples who repair after conflict — who come back and reconnect instead of retreating — show the same neural patterns as people in addiction recovery. Repair is a skill, and it uses the same willpower muscle.",
   "The opposite of addiction isn’t sobriety — it’s connection. That’s not a bumper sticker; it’s from Dr. Gabor Maté’s clinical research. Every time you choose your partner over a craving, you’re proving it.",
   "Your nervous system was shaped by your earliest relationships. If closeness felt unsafe growing up, your brain learned to self-soothe alone. Substances fill that gap. Choosing your partner instead teaches your brain a new pattern — slowly, but permanently.",
+  "Dopamine fasting isn't about deprivation — it's about recalibration. When you cut every shortcut for 48 hours, your baseline resets. Food tastes better, music hits harder, and everything feels vivid again.",
 ];
 const CONTENT = {
   spicy: {
@@ -811,7 +814,21 @@ function animateConfetti(){ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas
 setInterval(()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}});
 window.addEventListener('pagehide',()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;saveState();}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    reg.update();
+    reg.addEventListener('updatefound',()=>{
+      const nw=reg.installing;
+      if(nw)nw.addEventListener('statechange',()=>{
+        if(nw.state==='activated')window.location.reload();
+      });
+    });
+  }).catch(()=>{});
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!refreshing){refreshing=true;window.location.reload();}
+  });
+}
 </script>
 </body>
 </html>

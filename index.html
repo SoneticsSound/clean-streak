@@ -383,6 +383,40 @@ html { scroll-behavior: smooth; }
 .changelog-box li { font-family:'Patrick Hand',cursive; color:var(--chalk); font-size:0.95rem; line-height:1.5; margin-bottom:4px; }
 .changelog-box .cl-dismiss { display:block; width:100%; padding:10px; border:2px solid var(--accent); border-radius:10px; background:transparent; color:var(--accent); font-family:'Permanent Marker',cursive; font-size:1rem; cursor:pointer; }
 .changelog-box .cl-dismiss:active { background:rgba(255,107,157,0.15); }
+/* Morning check-in */
+.morning-checkin { text-align:center; margin-bottom:12px; padding:12px; background:rgba(80,200,120,0.08); border:2px solid var(--green); border-radius:12px; }
+.morning-checkin.done { border-color:var(--chalk-dim); background:rgba(168,158,142,0.05); }
+.morning-checkin-btn { padding:10px 24px; border:2px solid var(--green); border-radius:10px; background:transparent; color:var(--green); font-family:'Permanent Marker',cursive; font-size:1rem; cursor:pointer; }
+.morning-checkin-btn:disabled { opacity:0.4; cursor:default; }
+/* Urge delay timer */
+.delay-card { text-align:center; }
+.delay-btn { padding:12px 24px; border:2px solid var(--gold); border-radius:12px; background:transparent; color:var(--gold); font-family:'Permanent Marker',cursive; font-size:1rem; cursor:pointer; }
+.delay-btn:active { background:rgba(240,192,64,0.15); }
+.delay-active { display:none; }
+.delay-active.visible { display:block; }
+.delay-timer { font-family:'Inter',sans-serif; font-size:2rem; color:var(--gold); margin:12px 0; font-variant-numeric:tabular-nums; }
+.delay-encourage { font-size:0.9rem; color:var(--chalk-dim); margin:8px 0; min-height:1.4em; }
+/* Craving intensity buttons */
+.intensity-row { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; justify-content:center; }
+.intensity-btn { width:36px; height:36px; border-radius:50%; border:2px solid var(--border); background:var(--bg); color:var(--chalk); font-family:'Inter',sans-serif; font-size:0.85rem; font-weight:700; cursor:pointer; transition:all 0.15s; }
+.intensity-btn.selected { border-color:var(--accent); background:var(--accent); color:white; }
+/* Generic text input overlay */
+.text-overlay { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.75); z-index:9998; justify-content:center; align-items:center; padding:20px; }
+.text-overlay.visible { display:flex; }
+.text-overlay-box { background:var(--bg-card); border:2px solid var(--green); border-radius:16px; padding:24px 20px; max-width:360px; width:100%; }
+.text-overlay-box h2 { font-family:'Permanent Marker',cursive; color:var(--green); font-size:1.1rem; margin:0 0 6px; text-align:center; }
+.text-overlay-box p { font-size:0.85rem; color:var(--chalk-dim); text-align:center; margin-bottom:12px; }
+.text-overlay-box input { width:100%; padding:10px; border:2px solid var(--border); border-radius:8px; background:var(--bg); color:var(--chalk); font-family:'Patrick Hand',cursive; font-size:0.95rem; margin-bottom:8px; }
+.text-overlay-box input::placeholder { color:var(--chalk-dim); }
+/* Accountability check-in */
+.checkin-generate { padding:8px 16px; border:2px solid var(--accent); border-radius:8px; background:transparent; color:var(--accent); font-family:'Patrick Hand',cursive; font-size:0.9rem; cursor:pointer; }
+.checkin-generate:active { background:rgba(255,107,157,0.15); }
+/* Appreciation streak dots */
+.streak-dots { display:flex; gap:4px; align-items:center; }
+.streak-dots .dot { width:14px; height:14px; border-radius:50%; border:2px solid var(--border); }
+.streak-dots .dot.filled { background:var(--green); border-color:var(--green); }
+/* Craving avg display */
+.craving-avg { font-family:'Inter',sans-serif; font-size:1.8rem; font-weight:700; color:var(--accent); }
 </style>
 </head>
 <body>
@@ -421,12 +455,18 @@ html { scroll-behavior: smooth; }
         <div class="tip-text" id="tip-text"></div>
         <div class="tip-tap">tap for next tip</div>
       </div>
+      <div id="morning-checkin" class="morning-checkin">
+        <div style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:6px;">Daily Intention</div>
+        <button class="morning-checkin-btn" id="morning-btn">I'm starting clean today</button>
+        <div id="morning-streak-info" style="font-size:0.75rem;color:var(--gold);margin-top:6px;display:none;"></div>
+      </div>
       <div class="streak-display">
         <div class="streak-time" id="streak-time">00:00:00</div>
         <div class="streak-label">Current clean streak</div>
         <div class="streak-actions">
           <button class="streak-btn" id="streak-start">Start Clean Streak</button>
           <button class="streak-btn stop" id="streak-reset" style="display:none;">I slipped</button>
+          <button class="checkin-generate" id="checkin-btn">Send Check-In</button>
         </div>
       </div>
       <div class="stats-row">
@@ -481,6 +521,16 @@ html { scroll-behavior: smooth; }
           <h3>&#10003; You surfed it!</h3>
           <p>That craving had no power over you. +25 pts.</p>
           <p class="surf-task" id="surf-task"></p>
+        </div>
+      </div>
+      <div class="card delay-card">
+        <div class="card-title"><span class="star">&#9201;</span> Urge Delay Timer</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:8px;">Craving right now? Start a 10-minute countdown. Most urges die before the timer does.</p>
+        <button class="delay-btn" id="delay-start">I'm craving — start timer</button>
+        <div class="delay-active" id="delay-active">
+          <div class="delay-timer" id="delay-timer">10:00</div>
+          <div class="delay-encourage" id="delay-encourage"></div>
+          <button class="delay-btn" id="delay-cancel" style="font-size:0.8rem;padding:8px 16px;border-color:var(--chalk-dim);color:var(--chalk-dim);">I gave in</button>
         </div>
       </div>
     </div>
@@ -554,6 +604,35 @@ html { scroll-behavior: smooth; }
         <div class="card-title"><span class="star">&#128155;</span> Gratitude Log</div>
         <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Gratitude raises baseline dopamine ~10% and boosts relationship satisfaction 25% (Emmons).</p>
         <div id="gratitude-log-list"></div>
+      </div>
+      <div class="card" id="craving-avg-card" style="display:none;">
+        <div class="card-title"><span class="star">&#128200;</span> Craving Intensity</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">CBT SUDS scale — tracking your craving intensity over time. Lower averages mean your brain is recalibrating.</p>
+        <div style="text-align:center;margin-bottom:8px;">
+          <span style="font-size:0.8rem;color:var(--chalk-dim);">Running Average:</span>
+          <span class="craving-avg" id="craving-avg">—</span>
+          <span style="font-size:0.8rem;color:var(--chalk-dim);">/10</span>
+        </div>
+        <div id="craving-history" style="font-size:0.8rem;color:var(--chalk-dim);text-align:center;"></div>
+      </div>
+      <div class="card" id="appreciation-card" style="display:none;">
+        <div class="card-title"><span class="star">&#128149;</span> Partner Appreciation</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Gottman 5:1 ratio — 5 positive interactions for every negative. Log kindness daily for a streak bonus.</p>
+        <div id="appreciation-streak-display" style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+          <span style="font-size:0.8rem;color:var(--chalk-dim);">5-day streak:</span>
+          <div class="streak-dots" id="appreciation-dots"></div>
+        </div>
+        <div id="appreciation-list"></div>
+      </div>
+      <div class="card" id="redirect-card" style="display:none;">
+        <div class="card-title"><span class="star">&#9889;</span> Energy Redirect Log</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Sublimation: channeling craving energy into something constructive. Freud called it. Neuroscience proved it.</p>
+        <div id="redirect-list"></div>
+      </div>
+      <div class="card" id="anticipation-card" style="display:none;">
+        <div class="card-title"><span class="star">&#127775;</span> Anticipation Journal</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:10px;">Anticipation releases dopamine equal to the reward itself (Wolfram Schultz). Write what you're looking forward to.</p>
+        <div id="anticipation-list"></div>
       </div>
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> I'm Offering</div>
@@ -657,7 +736,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.0.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.1.0</p>
         </div>
       </div>
     </div>
@@ -681,6 +760,8 @@ html { scroll-behavior: smooth; }
   <div class="trigger-box">
     <h2>What triggered it?</h2>
     <p>No judgment — logging this builds self-awareness over time.</p>
+    <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:6px;text-align:center;">How intense was the craving? (1-10)</p>
+    <div class="intensity-row" id="intensity-row"></div>
     <div class="trigger-options" id="trigger-options"></div>
   </div>
 </div>
@@ -696,12 +777,33 @@ html { scroll-behavior: smooth; }
     </div>
   </div>
 </div>
+<div class="text-overlay" id="text-overlay">
+  <div class="text-overlay-box">
+    <h2 id="text-overlay-title">Title</h2>
+    <p id="text-overlay-desc">Description</p>
+    <input type="text" id="text-overlay-input" placeholder="..." maxlength="200" autocomplete="off">
+    <div style="display:flex;gap:8px;">
+      <button class="surf-btn" id="text-overlay-save" style="flex:1;border-color:var(--green);color:var(--green);">Save</button>
+      <button class="surf-btn" id="text-overlay-cancel" style="flex:1;border-color:var(--chalk-dim);color:var(--chalk-dim);font-size:0.8rem;">Cancel</button>
+    </div>
+  </div>
+</div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='3.0.0';
+var APP_VERSION='3.1.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 // Changelog — add new entries at the top, oldest at the bottom
 var CHANGELOG = [
+  { version:'3.1.0', notes:[
+    'Morning Check-In — daily clean intention with streak bonuses at 7/14/30 days',
+    'Urge Delay Timer — 10-minute craving countdown with encouragement messages',
+    'Craving Intensity Tracker — rate cravings 1-10 on slip, see running average on Report',
+    'Partner Appreciation Streaks — log kindness daily, 5-day streak bonus (+75 pts)',
+    'Energy Redirect Log — track what you channeled craving energy into (sublimation)',
+    'Vulnerability Points — 50 pts for telling your partner you\'re struggling in real-time',
+    'Anticipation Journal — write what you\'re looking forward to (dopamine from anticipation)',
+    'Accountability Check-In — generate a shareable clean check-in text for your partner',
+  ]},
   { version:'3.0.0', notes:[
     'Streak Milestones — 11 science-backed recovery badges, re-earnable every streak',
     'Trigger Logging — log what caused a slip, see your patterns on the Report tab',
@@ -972,6 +1074,8 @@ const ACTIVITY_QUESTS = [
   {id:'cleaned',name:'Cleaned / was productive',pts:15},
   {id:'creative',name:'Did something creative',pts:20},
   {id:'cold',name:'Cold exposure (30+ seconds)',pts:200},
+  {id:'redirect-energy',name:'Redirected craving energy',pts:20},
+  {id:'anticipation',name:'Wrote what I\'m looking forward to',pts:15},
 ];
 const CONNECTION_QUESTS = [
   {id:'conn-redirect',name:'Chose my partner over a craving',pts:25},
@@ -981,6 +1085,8 @@ const CONNECTION_QUESTS = [
   {id:'conn-deeper',name:'Asked a Go Deeper question',pts:35},
   {id:'conn-coreg',name:'Co-regulation activity together',pts:30},
   {id:'conn-gratitude',name:'Wrote a gratitude entry',pts:25},
+  {id:'conn-vuln',name:'Told partner I\'m struggling right now',pts:50},
+  {id:'conn-appreciate',name:'Logged a kind thing about my partner',pts:15},
 ];
 const DEEPER_QUESTIONS = [
   "When do you feel most loved by me?",
@@ -1023,9 +1129,9 @@ function sfxCrit(){if(muted)return;const ctx=ensureAudio(),now=ctx.currentTime;c
 const muteBtn=document.getElementById('mute-toggle');
 muteBtn.addEventListener('click',()=>{muted=!muted;muteBtn.innerHTML=muted?'&#128263;':'&#128266;';sfxTap();});
 let state=loadState();
-function defaultState(){return{name:'',points:0,completedQuests:[],completedActivities:[],completedConnections:[],streakStart:null,bestStreak:0,totalQuestsCompleted:0,rollHistory:[],customRewards:[],offerings:[],cravings:[],today:todayKey(),weekLog:{},mode:'spicy',tipIndex:0,bonus75:false,bonus100:false,surfCount:0,earnedMilestones:[],triggerLog:[],gratitudeLog:[],sleepGoal:null,ifThenPlans:[]};}
+function defaultState(){return{name:'',points:0,completedQuests:[],completedActivities:[],completedConnections:[],streakStart:null,bestStreak:0,totalQuestsCompleted:0,rollHistory:[],customRewards:[],offerings:[],cravings:[],today:todayKey(),weekLog:{},mode:'spicy',tipIndex:0,bonus75:false,bonus100:false,surfCount:0,earnedMilestones:[],triggerLog:[],gratitudeLog:[],sleepGoal:null,ifThenPlans:[],morningCheckins:[],morningStreak:0,appreciationLog:[],appreciationStreak:0,cravingRatings:[],redirectLog:[],anticipationLog:[],vulnerabilityCount:0};}
 function todayKey(){return new Date().toISOString().slice(0,10);}
-function loadState(){try{const raw=localStorage.getItem('smokefree_v3');if(raw){const s=JSON.parse(raw);if(!s.mode)s.mode='spicy';if(typeof s.tipIndex!=='number')s.tipIndex=0;if(!s.offerings){s.offerings=s.customRewards?[...s.customRewards]:[];}if(!s.cravings)s.cravings=[];if(!s.completedConnections)s.completedConnections=[];if(typeof s.bonus75==='undefined')s.bonus75=false;if(typeof s.bonus100==='undefined')s.bonus100=false;if(typeof s.surfCount!=='number')s.surfCount=0;if(!s.earnedMilestones)s.earnedMilestones=[];if(!s.triggerLog)s.triggerLog=[];if(!s.gratitudeLog)s.gratitudeLog=[];if(typeof s.sleepGoal==='undefined')s.sleepGoal=null;if(!s.ifThenPlans)s.ifThenPlans=[];if(s.today!==todayKey()){saveDayToLog(s);s.completedQuests=[];s.completedActivities=[];s.completedConnections=[];s.bonus75=false;s.bonus100=false;s.today=todayKey();}return s;}}catch(e){}return defaultState();}
+function loadState(){try{const raw=localStorage.getItem('smokefree_v3');if(raw){const s=JSON.parse(raw);if(!s.mode)s.mode='spicy';if(typeof s.tipIndex!=='number')s.tipIndex=0;if(!s.offerings){s.offerings=s.customRewards?[...s.customRewards]:[];}if(!s.cravings)s.cravings=[];if(!s.completedConnections)s.completedConnections=[];if(typeof s.bonus75==='undefined')s.bonus75=false;if(typeof s.bonus100==='undefined')s.bonus100=false;if(typeof s.surfCount!=='number')s.surfCount=0;if(!s.earnedMilestones)s.earnedMilestones=[];if(!s.triggerLog)s.triggerLog=[];if(!s.gratitudeLog)s.gratitudeLog=[];if(typeof s.sleepGoal==='undefined')s.sleepGoal=null;if(!s.ifThenPlans)s.ifThenPlans=[];if(!s.morningCheckins)s.morningCheckins=[];if(typeof s.morningStreak!=='number')s.morningStreak=0;if(!s.appreciationLog)s.appreciationLog=[];if(typeof s.appreciationStreak!=='number')s.appreciationStreak=0;if(!s.cravingRatings)s.cravingRatings=[];if(!s.redirectLog)s.redirectLog=[];if(!s.anticipationLog)s.anticipationLog=[];if(typeof s.vulnerabilityCount!=='number')s.vulnerabilityCount=0;if(s.today!==todayKey()){saveDayToLog(s);s.completedQuests=[];s.completedActivities=[];s.completedConnections=[];s.bonus75=false;s.bonus100=false;s.today=todayKey();}return s;}}catch(e){}return defaultState();}
 function saveDayToLog(s){if(!s.weekLog)s.weekLog={};const qc=(s.completedQuests||[]).length+(s.completedActivities||[]).length+(s.completedConnections||[]).length;s.weekLog[s.today]={pts:calcDayPoints(s),quests:qc,grade:calcGrade(qc)};const keys=Object.keys(s.weekLog).sort();while(keys.length>30)delete s.weekLog[keys.shift()];}
 function calcDayPoints(s){let p=0;(s.completedQuests||[]).forEach(id=>{const q=DAILY_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});(s.completedActivities||[]).forEach(id=>{const q=ACTIVITY_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});(s.completedConnections||[]).forEach(id=>{const q=CONNECTION_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});return p;}
 function calcGrade(n){if(n>=10)return'A+';if(n>=8)return'A';if(n>=6)return'B+';if(n>=4)return'B';if(n>=3)return'C+';if(n>=2)return'C';if(n>=1)return'D';return'F';}
@@ -1057,14 +1163,14 @@ modeSpicyBtn.addEventListener('click',()=>{state.mode='spicy';saveState();sfxTap
 function renderTip(){const tips=getTips();const idx=state.tipIndex%tips.length;document.getElementById('tip-text').textContent=tips[idx];document.getElementById('tip-number').textContent=`${idx+1} / ${tips.length}`;}
 document.getElementById('tip-card').addEventListener('click',()=>{state.tipIndex=(state.tipIndex+1)%getTips().length;saveState();sfxTap();renderTip();});
 const setupScreen=document.getElementById('setup-screen'),mainApp=document.getElementById('main-app');
-let selectedTier=null,isRolling=false,streakInterval=null;
+let selectedTier=null,isRolling=false,streakInterval=null,delayInterval=null,delaySeconds=600,textOverlayCallback=null,selectedIntensity=0;
 if(state.name)showApp();else{setupScreen.style.display='flex';mainApp.style.display='none';}
 document.getElementById('setup-go').addEventListener('click',()=>{const name=document.getElementById('setup-name').value.trim();if(!name)return;state.name=name;saveState();showApp();});
 document.getElementById('setup-name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('setup-go').click();});
 function showApp(){setupScreen.style.display='none';mainApp.style.display='block';document.getElementById('mute-toggle').style.display='block';document.getElementById('greeting').textContent=`Keep going, ${state.name}!`;updateModeUI();renderAll();startStreakTimer();}
 document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{sfxTap();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');});});
 function checkNewDay(){if(state.today!==todayKey()){saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.completedConnections=[];state.bonus75=false;state.bonus100=false;state.today=todayKey();saveState();}}
-function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();renderMilestones();renderTriggerStats();renderIfThenPlans();renderGratitudeLog();renderSleepUI();showRandomIfThen();}
+function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();renderMilestones();renderTriggerStats();renderIfThenPlans();renderGratitudeLog();renderSleepUI();showRandomIfThen();renderMorningCheckin();renderCravingAvg();renderAppreciationLog();renderRedirectLog();renderAnticipationLog();}
 function renderStats(){document.getElementById('stat-points').textContent=state.points;const rp=document.getElementById('roller-points');if(rp)rp.textContent=state.points;document.getElementById('stat-quests').textContent=state.totalQuestsCompleted;const h=Math.floor(state.bestStreak/3600),m=Math.floor((state.bestStreak%3600)/60);document.getElementById('stat-best').textContent=h>0?`${h}h${m>0?m+'m':''}`:`${m}m`;}
 function renderGrade(){const n=state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length;const grade=calcGrade(n),color=gradeColor(grade);const b=document.getElementById('grade-badge');b.textContent=grade;b.style.borderColor=color;b.style.color=color;b.style.background=color+'18';b.style.boxShadow=`0 0 20px ${color}33`;}
 function getQuestArr(type){return type==='quest'?state.completedQuests:type==='activity'?state.completedActivities:(state.completedConnections||[]);}
@@ -1117,6 +1223,12 @@ function checkMilestones(){
   if(earned){renderStats();renderMilestones();}
 }
 function updateQuestItem(questId,type){const list=document.getElementById(type==='quest'?'quest-list':type==='activity'?'activity-list':'connection-list');const quests=type==='quest'?DAILY_QUESTS:type==='activity'?ACTIVITY_QUESTS:CONNECTION_QUESTS;const el=list.querySelector(`[data-qid="${questId}"]`);if(!el)return;const q=quests.find(x=>x.id===questId);if(!q)return;const done=getQuestArr(type).includes(q.id);el.className=`quest-item${done?' completed':''}`;el.querySelector('.quest-check').innerHTML=done?'&#10003;':'';}
+// Quests that open the text overlay instead of toggling directly
+const TEXT_OVERLAY_QUESTS = {
+  'conn-appreciate': {title:'Partner Appreciation',desc:'What kind thing did your partner do, or what do you appreciate about them?',placeholder:'e.g. Made me coffee without asking...',log:'appreciationLog',label:'Appreciation logged'},
+  'redirect-energy': {title:'Energy Redirect',desc:'What did you channel the craving energy into?',placeholder:'e.g. Went for a run, cleaned the house...',log:'redirectLog',label:'Redirect logged'},
+  'anticipation': {title:'Anticipation Journal',desc:'What are you looking forward to? Anticipation releases as much dopamine as the event itself.',placeholder:'e.g. Date night this Friday...',log:'anticipationLog',label:'Anticipation logged'},
+};
 function toggleQuest(quest,type){
   // Special: gratitude quest opens the gratitude form
   if(quest.id==='conn-gratitude'){
@@ -1132,14 +1244,30 @@ function toggleQuest(quest,type){
     openGratitudeForm();
     return;
   }
+  // Special: text overlay quests (appreciation, redirect, anticipation)
+  if(TEXT_OVERLAY_QUESTS[quest.id]){
+    const arr=getQuestArr(type);
+    if(arr.includes(quest.id)){
+      arr.splice(arr.indexOf(quest.id),1);
+      state.points=Math.max(0,state.points-quest.pts);
+      state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);
+      sfxQuestUndo();
+      saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
+      return;
+    }
+    openTextOverlay(quest,type);
+    return;
+  }
+  // Special: vulnerability quest also increments counter
   const arr=getQuestArr(type);
   const idx=arr.indexOf(quest.id);
-  if(idx>=0){arr.splice(idx,1);state.points=Math.max(0,state.points-quest.pts);state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);sfxQuestUndo();}
+  if(idx>=0){arr.splice(idx,1);state.points=Math.max(0,state.points-quest.pts);state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);sfxQuestUndo();if(quest.id==='conn-vuln')state.vulnerabilityCount=Math.max(0,(state.vulnerabilityCount||0)-1);}
   else{
     arr.push(quest.id);
     const cr=critCheck(quest.pts);
     state.points+=cr.pts;
     state.totalQuestsCompleted++;
+    if(quest.id==='conn-vuln')state.vulnerabilityCount=(state.vulnerabilityCount||0)+1;
     if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(`CRITICAL HIT! +${cr.pts} pts!`,'crit');showPointsPopup(`CRIT +${cr.pts}`);}
     else{sfxQuestComplete();miniConfetti();showPointsPopup(`+${cr.pts}`);}
   }
@@ -1154,9 +1282,24 @@ document.getElementById('streak-start').addEventListener('click',()=>{state.stre
 document.getElementById('streak-reset').addEventListener('click',()=>{openTriggerModal();});
 // Trigger modal logic
 function openTriggerModal(){
+  selectedIntensity=0;
   const overlay=document.getElementById('trigger-overlay');
   const opts=document.getElementById('trigger-options');
   opts.innerHTML='';
+  // Build intensity buttons
+  const intRow=document.getElementById('intensity-row');
+  intRow.innerHTML='';
+  for(let i=1;i<=10;i++){
+    const btn=document.createElement('button');
+    btn.className='intensity-btn';
+    btn.textContent=i;
+    btn.addEventListener('click',()=>{
+      selectedIntensity=i;
+      intRow.querySelectorAll('.intensity-btn').forEach(b=>b.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    intRow.appendChild(btn);
+  }
   TRIGGER_CATS.forEach(cat=>{
     const btn=document.createElement('button');
     btn.className='trigger-opt';
@@ -1167,7 +1310,6 @@ function openTriggerModal(){
     });
     opts.appendChild(btn);
   });
-  // Skip option
   const skip=document.createElement('button');
   skip.className='trigger-opt';
   skip.style.borderColor='var(--chalk-dim)';skip.style.color='var(--chalk-dim)';
@@ -1182,14 +1324,19 @@ function openTriggerModal(){
 function logTriggerAndReset(trigger){
   if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}
   if(trigger){
-    state.triggerLog.push({trigger:trigger,date:new Date().toISOString()});
+    state.triggerLog.push({trigger:trigger,date:new Date().toISOString(),intensity:selectedIntensity||null});
     if(state.triggerLog.length>200)state.triggerLog=state.triggerLog.slice(-200);
+  }
+  // Log craving intensity if selected
+  if(selectedIntensity>0){
+    state.cravingRatings.push({rating:selectedIntensity,trigger:trigger,date:new Date().toISOString()});
+    if(state.cravingRatings.length>200)state.cravingRatings=state.cravingRatings.slice(-200);
   }
   state.streakStart=null;
   state.earnedMilestones=[];
   saveState();
   renderAll();
-  if(trigger){showToast('Logged: '+trigger+'. Go again — you got this.');}
+  if(trigger){showToast('Logged: '+trigger+(selectedIntensity?' ('+selectedIntensity+'/10)':'')+'. Go again — you got this.');}
   else{showToast('No worries — one slip doesn\'t erase progress. Go again.');}
 }
 // Gratitude form logic
@@ -1396,6 +1543,262 @@ function completeSurf(){
   else{sfxQuestComplete();miniConfetti();showToast('Urge surfed! +25 pts','points');}
   const task=PRODUCTIVE_TASKS[Math.floor(Math.random()*PRODUCTIVE_TASKS.length)];
   document.getElementById('surf-task').textContent='Still restless? Try: '+task;
+}
+// --- MORNING CHECK-IN ---
+function renderMorningCheckin(){
+  const container=document.getElementById('morning-checkin');
+  const btn=document.getElementById('morning-btn');
+  const info=document.getElementById('morning-streak-info');
+  const today=todayKey();
+  const checkedIn=(state.morningCheckins||[]).includes(today);
+  if(checkedIn){
+    container.classList.add('done');
+    btn.textContent='Checked in today';
+    btn.disabled=true;
+    btn.style.borderColor='var(--chalk-dim)';btn.style.color='var(--chalk-dim)';
+  }else{
+    container.classList.remove('done');
+    btn.textContent='I\'m starting clean today';
+    btn.disabled=false;
+    btn.style.borderColor='';btn.style.color='';
+  }
+  if(state.morningStreak>0){
+    info.style.display='';
+    info.textContent=state.morningStreak+'-day intention streak';
+  }else{info.style.display='none';}
+}
+document.getElementById('morning-btn').addEventListener('click',()=>{
+  const today=todayKey();
+  if((state.morningCheckins||[]).includes(today))return;
+  state.morningCheckins.push(today);
+  // Calculate streak
+  let streak=1;
+  const d=new Date();
+  for(let i=1;i<365;i++){
+    d.setDate(d.getDate()-1);
+    const k=d.toISOString().slice(0,10);
+    if(state.morningCheckins.includes(k))streak++;else break;
+  }
+  state.morningStreak=streak;
+  // Points: base 15 + streak bonuses
+  let pts=15,bonusMsg='';
+  if(streak===7){pts+=50;bonusMsg=' 7-day streak! +50 bonus!';}
+  else if(streak===14){pts+=100;bonusMsg=' 14-day streak! +100 bonus!';}
+  else if(streak===30){pts+=200;bonusMsg=' 30-day streak! +200 bonus!';}
+  else if(streak>0&&streak%30===0){pts+=200;bonusMsg=` ${streak}-day streak! +200 bonus!`;}
+  const cr=critCheck(pts);
+  state.points+=cr.pts;state.totalQuestsCompleted++;
+  if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast('Clean intention set! CRIT +'+cr.pts+' pts!'+bonusMsg,'crit');}
+  else{sfxQuestComplete();miniConfetti();showToast('Clean intention set! +'+pts+' pts'+bonusMsg,'points');}
+  showPointsPopup(`+${cr.pts}`);
+  saveState();renderMorningCheckin();renderStats();
+  // Keep last 90 days of check-ins
+  if(state.morningCheckins.length>90)state.morningCheckins=state.morningCheckins.slice(-90);
+  saveState();
+});
+// --- URGE DELAY TIMER ---
+const DELAY_ENCOURAGEMENTS=[
+  'The craving is peaking right now. Hold on.','3 more minutes of this, tops.','Your prefrontal cortex is winning.',
+  'Dopamine receptors recalibrating...','This craving has no power over you.','Every second counts.',
+  'The urge will pass. You won\'t even remember it.','Think about why you started this.',
+  'Text your partner something nice instead.','Your brain is literally rewiring right now.',
+  'Most cravings die in under 10 minutes.','You\'re stronger than a chemical impulse.',
+];
+document.getElementById('delay-start').addEventListener('click',()=>{
+  sfxTap();delaySeconds=600;
+  document.getElementById('delay-start').style.display='none';
+  document.getElementById('delay-active').classList.add('visible');
+  updateDelayTimer();
+  let msgIdx=0;
+  document.getElementById('delay-encourage').textContent=DELAY_ENCOURAGEMENTS[0];
+  delayInterval=setInterval(()=>{
+    delaySeconds--;updateDelayTimer();
+    if(delaySeconds%50===0||delaySeconds===540||delaySeconds===480||delaySeconds===360||delaySeconds===240||delaySeconds===120||delaySeconds===60){
+      msgIdx=(msgIdx+1)%DELAY_ENCOURAGEMENTS.length;
+      document.getElementById('delay-encourage').textContent=DELAY_ENCOURAGEMENTS[msgIdx];
+    }
+    if(delaySeconds<=0){clearInterval(delayInterval);delayInterval=null;completeDelay();}
+  },1000);
+});
+document.getElementById('delay-cancel').addEventListener('click',()=>{
+  sfxTap();if(delayInterval){clearInterval(delayInterval);delayInterval=null;}
+  document.getElementById('delay-active').classList.remove('visible');
+  document.getElementById('delay-start').style.display='';
+  document.getElementById('delay-encourage').textContent='';
+  showToast('No judgment. Try again next time.');
+});
+function updateDelayTimer(){const m=Math.floor(delaySeconds/60),s=delaySeconds%60;document.getElementById('delay-timer').textContent=m+':'+String(s).padStart(2,'0');}
+function completeDelay(){
+  document.getElementById('delay-active').classList.remove('visible');
+  document.getElementById('delay-start').style.display='';
+  document.getElementById('delay-encourage').textContent='';
+  const cr=critCheck(30);
+  state.points+=cr.pts;saveState();renderStats();
+  if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast('10 minutes! Craving defeated. CRIT +'+cr.pts+' pts!','crit');}
+  else{sfxQuestComplete();bigConfetti();showToast('10 minutes! Craving defeated. +30 pts!','points');}
+  showPointsPopup(`+${cr.pts}`);
+}
+// --- TEXT OVERLAY (generic for appreciation, redirect, anticipation) ---
+function openTextOverlay(quest,type){
+  const config=TEXT_OVERLAY_QUESTS[quest.id];
+  if(!config)return;
+  document.getElementById('text-overlay-title').textContent=config.title;
+  document.getElementById('text-overlay-desc').textContent=config.desc;
+  document.getElementById('text-overlay-input').placeholder=config.placeholder;
+  document.getElementById('text-overlay-input').value='';
+  textOverlayCallback=function(text){
+    state[config.log].push({text:text,date:new Date().toISOString()});
+    if(state[config.log].length>200)state[config.log]=state[config.log].slice(-200);
+    // Complete the quest
+    const arr=getQuestArr(type);
+    if(!arr.includes(quest.id)){
+      arr.push(quest.id);
+      const cr=critCheck(quest.pts);
+      state.points+=cr.pts;state.totalQuestsCompleted++;
+      if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(config.label+' — CRIT! +'+cr.pts+' pts!','crit');}
+      else{sfxQuestComplete();miniConfetti();showToast(config.label+'! +'+quest.pts+' pts','points');}
+      showPointsPopup(`+${cr.pts}`);
+    }else{sfxQuestComplete();showToast(config.label+'!');}
+    // Track appreciation streak
+    if(quest.id==='conn-appreciate'){
+      checkAppreciationStreak();
+    }
+    saveState();
+    updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
+    renderAppreciationLog();renderRedirectLog();renderAnticipationLog();
+  };
+  document.getElementById('text-overlay').classList.add('visible');
+  setTimeout(()=>document.getElementById('text-overlay-input').focus(),100);
+}
+document.getElementById('text-overlay-save').addEventListener('click',()=>{
+  const val=document.getElementById('text-overlay-input').value.trim();
+  if(!val){showToast('Write something first!');return;}
+  document.getElementById('text-overlay').classList.remove('visible');
+  if(textOverlayCallback)textOverlayCallback(val);
+  textOverlayCallback=null;
+});
+document.getElementById('text-overlay-cancel').addEventListener('click',()=>{
+  document.getElementById('text-overlay').classList.remove('visible');
+  textOverlayCallback=null;
+});
+document.getElementById('text-overlay-input').addEventListener('keydown',e=>{
+  if(e.key==='Enter')document.getElementById('text-overlay-save').click();
+});
+// --- APPRECIATION STREAK ---
+function checkAppreciationStreak(){
+  const today=todayKey();
+  const todayEntries=state.appreciationLog.filter(e=>e.date.slice(0,10)===today);
+  if(todayEntries.length===1){
+    // First appreciation today — check streak
+    let streak=1;
+    const d=new Date();
+    for(let i=1;i<=5;i++){
+      d.setDate(d.getDate()-1);
+      const k=d.toISOString().slice(0,10);
+      if(state.appreciationLog.some(e=>e.date.slice(0,10)===k))streak++;else break;
+    }
+    state.appreciationStreak=streak;
+    if(streak>=5&&streak%5===0){
+      state.points+=75;
+      sfxJackpot();bigConfetti();
+      showToast('5-day appreciation streak! +75 bonus pts!','points');
+      showPointsPopup('+75');
+    }
+  }
+}
+// --- ACCOUNTABILITY CHECK-IN ---
+document.getElementById('checkin-btn').addEventListener('click',()=>{
+  sfxTap();
+  const now=new Date();
+  const time=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  let streakText='just started';
+  if(state.streakStart){
+    const elapsed=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);
+    const h=Math.floor(elapsed/3600),m=Math.floor((elapsed%3600)/60);
+    streakText=h>0?`${h}h ${m}m`:`${m}m`;
+  }
+  const msgs=[
+    `Hey — it's ${time}. I'm clean. ${streakText} and counting. Thinking about you.`,
+    `Clean check-in: ${streakText} strong. Missing you.`,
+    `${time} — still clean, still choosing us. ${streakText} streak.`,
+    `Just checking in — ${streakText} clean. You're worth every second of this.`,
+  ];
+  const text=msgs[Math.floor(Math.random()*msgs.length)];
+  try{
+    navigator.clipboard.writeText(text);
+    showToast('Check-in copied! Send it to your partner.','points');
+    sfxQuestComplete();miniConfetti();
+  }catch(e){
+    const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px';
+    document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+    showToast('Check-in copied!','points');sfxQuestComplete();
+  }
+});
+// --- RENDER: Craving Intensity Average ---
+function renderCravingAvg(){
+  const card=document.getElementById('craving-avg-card');
+  if(!state.cravingRatings||!state.cravingRatings.length){card.style.display='none';return;}
+  card.style.display='';
+  const ratings=state.cravingRatings.map(r=>r.rating);
+  const avg=(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1);
+  document.getElementById('craving-avg').textContent=avg;
+  const last5=state.cravingRatings.slice(-5).map(r=>r.rating).join(', ');
+  document.getElementById('craving-history').textContent='Last 5: '+last5+' ('+state.cravingRatings.length+' total)';
+}
+// --- RENDER: Appreciation Log ---
+function renderAppreciationLog(){
+  const card=document.getElementById('appreciation-card');
+  if(!state.appreciationLog||!state.appreciationLog.length){card.style.display='none';return;}
+  card.style.display='';
+  // Streak dots (5 days)
+  const dots=document.getElementById('appreciation-dots');
+  dots.innerHTML='';
+  const streak=state.appreciationStreak||0;
+  for(let i=0;i<5;i++){
+    const dot=document.createElement('div');
+    dot.className='dot'+(i<(streak%5===0&&streak>=5?5:streak%5)?' filled':'');
+    dots.appendChild(dot);
+  }
+  // Log entries
+  const list=document.getElementById('appreciation-list');list.innerHTML='';
+  const entries=[...state.appreciationLog].reverse().slice(0,15);
+  entries.forEach(e=>{
+    const d=new Date(e.date);
+    const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const el=document.createElement('div');el.className='history-item';
+    el.innerHTML=`<div class="history-text" style="color:var(--green-bright);">${e.text}</div><div class="history-date">${dateStr}</div>`;
+    list.appendChild(el);
+  });
+}
+// --- RENDER: Redirect Log ---
+function renderRedirectLog(){
+  const card=document.getElementById('redirect-card');
+  if(!state.redirectLog||!state.redirectLog.length){card.style.display='none';return;}
+  card.style.display='';
+  const list=document.getElementById('redirect-list');list.innerHTML='';
+  const entries=[...state.redirectLog].reverse().slice(0,15);
+  entries.forEach(e=>{
+    const d=new Date(e.date);
+    const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const el=document.createElement('div');el.className='history-item';
+    el.innerHTML=`<div class="history-text">${e.text}</div><div class="history-date">${dateStr}</div>`;
+    list.appendChild(el);
+  });
+}
+// --- RENDER: Anticipation Log ---
+function renderAnticipationLog(){
+  const card=document.getElementById('anticipation-card');
+  if(!state.anticipationLog||!state.anticipationLog.length){card.style.display='none';return;}
+  card.style.display='';
+  const list=document.getElementById('anticipation-list');list.innerHTML='';
+  const entries=[...state.anticipationLog].reverse().slice(0,15);
+  entries.forEach(e=>{
+    const d=new Date(e.date);
+    const dateStr=d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const el=document.createElement('div');el.className='history-item';
+    el.innerHTML=`<div class="history-text" style="color:var(--gold);">${e.text}</div><div class="history-date">${dateStr}</div>`;
+    list.appendChild(el);
+  });
 }
 // Save state when page is hidden (app switch, tab switch, close)
 function _saveOnHide(){if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}saveState();}

@@ -10,7 +10,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#1e3629">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<script>window.onerror=function(msg,url,line){document.getElementById('debug-box').style.display='block';document.getElementById('debug-box').textContent='JS ERROR line '+line+': '+msg;return false;};</script>
 <style>
 :root {
   --bg: #2a4a3a;
@@ -297,7 +296,6 @@ html { scroll-behavior: smooth; }
 </style>
 </head>
 <body>
-<div id="debug-box" style="display:none;position:fixed;top:40px;left:10px;right:10px;z-index:9999;background:red;color:white;padding:12px;border-radius:8px;font-family:monospace;font-size:12px;word-break:break-all;"></div>
 <canvas id="confetti"></canvas>
 <button class="mute-toggle" id="mute-toggle" title="Toggle sound">&#128266;</button>
 <div class="toast" id="toast"></div>
@@ -742,6 +740,7 @@ modeSpicyBtn.addEventListener('click',()=>{state.mode='spicy';saveState();sfxTap
 function renderTip(){const tips=getTips();const idx=state.tipIndex%tips.length;document.getElementById('tip-text').textContent=tips[idx];document.getElementById('tip-number').textContent=`${idx+1} / ${tips.length}`;}
 document.getElementById('tip-card').addEventListener('click',()=>{state.tipIndex=(state.tipIndex+1)%getTips().length;saveState();sfxTap();renderTip();});
 const setupScreen=document.getElementById('setup-screen'),mainApp=document.getElementById('main-app');
+let selectedTier=null,isRolling=false;
 if(state.name)showApp();else{setupScreen.style.display='flex';mainApp.style.display='none';}
 document.getElementById('setup-go').addEventListener('click',()=>{const name=document.getElementById('setup-name').value.trim();if(!name)return;state.name=name;saveState();showApp();});
 document.getElementById('setup-name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('setup-go').click();});
@@ -761,7 +760,6 @@ function updateStreakDisplay(){const el=document.getElementById('streak-time'),s
 function renderStreak(){updateStreakDisplay();}
 document.getElementById('streak-start').addEventListener('click',()=>{state.streakStart=new Date().toISOString();saveState();sfxStreakStart();showToast('Clean streak started! You got this.','points');updateStreakDisplay();});
 document.getElementById('streak-reset').addEventListener('click',()=>{if(state.streakStart){const e=Math.floor((Date.now()-new Date(state.streakStart).getTime())/1000);if(e>state.bestStreak)state.bestStreak=e;}state.streakStart=null;saveState();renderAll();showToast('No worries — one slip doesn\'t erase progress. Go again.');});
-let selectedTier=null,isRolling=false;
 function renderTiers(){const c=document.getElementById('roller-tiers');c.innerHTML='';const tiers=getModeContent().tiers;tiers.forEach(tier=>{const btn=document.createElement('button');btn.className=`tier-btn${selectedTier===tier.id?' selected':''}${tier.special?' fullservice':''}`;btn.disabled=state.points<tier.cost;btn.innerHTML=`<span>${tier.name}<br><small style="color:var(--chalk-dim)">${tier.desc}</small></span><span class="tier-cost">${tier.cost} pts</span>`;btn.addEventListener('click',()=>{sfxTap();selectedTier=tier.id;document.getElementById('slot-machine').classList.toggle('visible',tier.id!=='fullservice');renderTiers();updateRollBtn();});c.appendChild(btn);});}
 function updateRollBtn(){const btn=document.getElementById('roll-btn');const tiers=getModeContent().tiers;const tier=tiers.find(t=>t.id===selectedTier);if(!tier){btn.disabled=true;btn.textContent='SELECT A TIER';return;}const mc=getModeContent();if(tier.id==='fullservice'){btn.disabled=state.points<tier.cost||isRolling;btn.textContent=isRolling?'ROLLING...':`CLAIM ${mc.fullserviceTitle} (-${tier.cost} pts)`;return;}btn.disabled=state.points<tier.cost||isRolling;btn.textContent=isRolling?'ROLLING...':`PULL THE LEVER (-${tier.cost} pts)`;}
 document.getElementById('roll-btn').addEventListener('click',doRoll);
@@ -820,10 +818,6 @@ if('serviceWorker' in navigator){
   navigator.serviceWorker.getRegistrations().then(regs=>{regs.forEach(r=>r.unregister());});
   caches.keys().then(keys=>{keys.forEach(k=>caches.delete(k));});
 }
-document.getElementById('debug-box').style.display='block';
-document.getElementById('debug-box').textContent='JS OK | v1.6.0 | Tips: '+getTips().length+' | Tap anywhere to dismiss';
-document.getElementById('debug-box').style.background='#2a6';
-document.getElementById('debug-box').addEventListener('click',function(){this.style.display='none';});
 </script>
 </body>
 </html>

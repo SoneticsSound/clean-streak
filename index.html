@@ -360,6 +360,11 @@ html { scroll-behavior: smooth; }
       <div class="card roller-section">
         <div class="card-title"><span class="star">&#9733;</span> Reward Lottery</div>
         <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:12px;">Pick a tier, pull the lever. Higher tiers = better combos.</p>
+        <div style="text-align:center;margin-bottom:12px;padding:8px;background:var(--bg);border-radius:8px;border:1px solid var(--border);">
+          <span style="font-size:0.8rem;color:var(--chalk-dim);">Balance:</span>
+          <span id="roller-points" style="font-family:'Inter',sans-serif;font-size:1.1rem;font-weight:700;color:var(--gold);margin-left:6px;font-variant-numeric:tabular-nums;">0</span>
+          <span style="font-size:0.8rem;color:var(--chalk-dim);margin-left:2px;">pts</span>
+        </div>
         <div class="roller-tiers" id="roller-tiers"></div>
         <div class="slot-machine" id="slot-machine">
           <div class="reels">
@@ -736,7 +741,7 @@ document.getElementById('setup-name').addEventListener('keydown',e=>{if(e.key===
 function showApp(){setupScreen.style.display='none';mainApp.style.display='block';document.getElementById('mute-toggle').style.display='block';document.getElementById('greeting').textContent=`Keep going, ${state.name}!`;updateModeUI();renderAll();startStreakTimer();}
 document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{sfxTap();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');});});
 function renderAll(){renderStats();renderGrade();renderQuests();renderActivities();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();}
-function renderStats(){document.getElementById('stat-points').textContent=state.points;document.getElementById('stat-quests').textContent=state.totalQuestsCompleted;const h=Math.floor(state.bestStreak/3600),m=Math.floor((state.bestStreak%3600)/60);document.getElementById('stat-best').textContent=h>0?`${h}h${m>0?m+'m':''}`:`${m}m`;}
+function renderStats(){document.getElementById('stat-points').textContent=state.points;const rp=document.getElementById('roller-points');if(rp)rp.textContent=state.points;document.getElementById('stat-quests').textContent=state.totalQuestsCompleted;const h=Math.floor(state.bestStreak/3600),m=Math.floor((state.bestStreak%3600)/60);document.getElementById('stat-best').textContent=h>0?`${h}h${m>0?m+'m':''}`:`${m}m`;}
 function renderGrade(){const n=state.completedQuests.length+state.completedActivities.length;const grade=calcGrade(n),color=gradeColor(grade);const b=document.getElementById('grade-badge');b.textContent=grade;b.style.borderColor=color;b.style.color=color;b.style.background=color+'18';b.style.boxShadow=`0 0 20px ${color}33`;}
 function renderQuests(){const list=document.getElementById('quest-list');list.innerHTML='';DAILY_QUESTS.forEach(q=>{const done=state.completedQuests.includes(q.id);const el=document.createElement('div');el.className=`quest-item${done?' completed':''}`;el.innerHTML=`<div class="quest-check">${done?'&#10003;':''}</div><div class="quest-info"><div class="quest-name">${q.name}</div></div><div class="quest-pts">+${q.pts}</div>`;el.addEventListener('click',()=>toggleQuest(q,'quest'));list.appendChild(el);});}
 function renderActivities(){const list=document.getElementById('activity-list');list.innerHTML='';ACTIVITY_QUESTS.forEach(q=>{const done=state.completedActivities.includes(q.id);const el=document.createElement('div');el.className=`quest-item${done?' completed':''}`;el.innerHTML=`<div class="quest-check">${done?'&#10003;':''}</div><div class="quest-info"><div class="quest-name">${q.name}</div></div><div class="quest-pts">+${q.pts}</div>`;el.addEventListener('click',()=>toggleQuest(q,'activity'));list.appendChild(el);});}

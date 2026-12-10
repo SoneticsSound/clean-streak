@@ -736,7 +736,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.1.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.2.0</p>
         </div>
       </div>
     </div>
@@ -790,10 +790,14 @@ html { scroll-behavior: smooth; }
 </div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='3.1.0';
+var APP_VERSION='3.2.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 // Changelog — add new entries at the top, oldest at the bottom
 var CHANGELOG = [
+  { version:'3.2.0', notes:[
+    'FIX: Crit reroll exploit — unchecking and re-checking a quest no longer re-rolls the crit. Points deducted on uncheck now match what was actually earned.',
+    'Roll History: Redeem button — tap to mark a reward as used. Redeemed rolls fade out.',
+  ]},
   { version:'3.1.0', notes:[
     'Morning Check-In — daily clean intention with streak bonuses at 7/14/30 days',
     'Urge Delay Timer — 10-minute craving countdown with encouragement messages',
@@ -1129,9 +1133,9 @@ function sfxCrit(){if(muted)return;const ctx=ensureAudio(),now=ctx.currentTime;c
 const muteBtn=document.getElementById('mute-toggle');
 muteBtn.addEventListener('click',()=>{muted=!muted;muteBtn.innerHTML=muted?'&#128263;':'&#128266;';sfxTap();});
 let state=loadState();
-function defaultState(){return{name:'',points:0,completedQuests:[],completedActivities:[],completedConnections:[],streakStart:null,bestStreak:0,totalQuestsCompleted:0,rollHistory:[],customRewards:[],offerings:[],cravings:[],today:todayKey(),weekLog:{},mode:'spicy',tipIndex:0,bonus75:false,bonus100:false,surfCount:0,earnedMilestones:[],triggerLog:[],gratitudeLog:[],sleepGoal:null,ifThenPlans:[],morningCheckins:[],morningStreak:0,appreciationLog:[],appreciationStreak:0,cravingRatings:[],redirectLog:[],anticipationLog:[],vulnerabilityCount:0};}
+function defaultState(){return{name:'',points:0,completedQuests:[],completedActivities:[],completedConnections:[],streakStart:null,bestStreak:0,totalQuestsCompleted:0,rollHistory:[],customRewards:[],offerings:[],cravings:[],today:todayKey(),weekLog:{},mode:'spicy',tipIndex:0,bonus75:false,bonus100:false,surfCount:0,earnedMilestones:[],triggerLog:[],gratitudeLog:[],sleepGoal:null,ifThenPlans:[],morningCheckins:[],morningStreak:0,appreciationLog:[],appreciationStreak:0,cravingRatings:[],redirectLog:[],anticipationLog:[],vulnerabilityCount:0,questCritLog:{}};}
 function todayKey(){return new Date().toISOString().slice(0,10);}
-function loadState(){try{const raw=localStorage.getItem('smokefree_v3');if(raw){const s=JSON.parse(raw);if(!s.mode)s.mode='spicy';if(typeof s.tipIndex!=='number')s.tipIndex=0;if(!s.offerings){s.offerings=s.customRewards?[...s.customRewards]:[];}if(!s.cravings)s.cravings=[];if(!s.completedConnections)s.completedConnections=[];if(typeof s.bonus75==='undefined')s.bonus75=false;if(typeof s.bonus100==='undefined')s.bonus100=false;if(typeof s.surfCount!=='number')s.surfCount=0;if(!s.earnedMilestones)s.earnedMilestones=[];if(!s.triggerLog)s.triggerLog=[];if(!s.gratitudeLog)s.gratitudeLog=[];if(typeof s.sleepGoal==='undefined')s.sleepGoal=null;if(!s.ifThenPlans)s.ifThenPlans=[];if(!s.morningCheckins)s.morningCheckins=[];if(typeof s.morningStreak!=='number')s.morningStreak=0;if(!s.appreciationLog)s.appreciationLog=[];if(typeof s.appreciationStreak!=='number')s.appreciationStreak=0;if(!s.cravingRatings)s.cravingRatings=[];if(!s.redirectLog)s.redirectLog=[];if(!s.anticipationLog)s.anticipationLog=[];if(typeof s.vulnerabilityCount!=='number')s.vulnerabilityCount=0;if(s.today!==todayKey()){saveDayToLog(s);s.completedQuests=[];s.completedActivities=[];s.completedConnections=[];s.bonus75=false;s.bonus100=false;s.today=todayKey();}return s;}}catch(e){}return defaultState();}
+function loadState(){try{const raw=localStorage.getItem('smokefree_v3');if(raw){const s=JSON.parse(raw);if(!s.mode)s.mode='spicy';if(typeof s.tipIndex!=='number')s.tipIndex=0;if(!s.offerings){s.offerings=s.customRewards?[...s.customRewards]:[];}if(!s.cravings)s.cravings=[];if(!s.completedConnections)s.completedConnections=[];if(typeof s.bonus75==='undefined')s.bonus75=false;if(typeof s.bonus100==='undefined')s.bonus100=false;if(typeof s.surfCount!=='number')s.surfCount=0;if(!s.earnedMilestones)s.earnedMilestones=[];if(!s.triggerLog)s.triggerLog=[];if(!s.gratitudeLog)s.gratitudeLog=[];if(typeof s.sleepGoal==='undefined')s.sleepGoal=null;if(!s.ifThenPlans)s.ifThenPlans=[];if(!s.morningCheckins)s.morningCheckins=[];if(typeof s.morningStreak!=='number')s.morningStreak=0;if(!s.appreciationLog)s.appreciationLog=[];if(typeof s.appreciationStreak!=='number')s.appreciationStreak=0;if(!s.cravingRatings)s.cravingRatings=[];if(!s.redirectLog)s.redirectLog=[];if(!s.anticipationLog)s.anticipationLog=[];if(typeof s.vulnerabilityCount!=='number')s.vulnerabilityCount=0;if(!s.questCritLog)s.questCritLog={};if(s.today!==todayKey()){saveDayToLog(s);s.completedQuests=[];s.completedActivities=[];s.completedConnections=[];s.bonus75=false;s.bonus100=false;s.questCritLog={};s.today=todayKey();}return s;}}catch(e){}return defaultState();}
 function saveDayToLog(s){if(!s.weekLog)s.weekLog={};const qc=(s.completedQuests||[]).length+(s.completedActivities||[]).length+(s.completedConnections||[]).length;s.weekLog[s.today]={pts:calcDayPoints(s),quests:qc,grade:calcGrade(qc)};const keys=Object.keys(s.weekLog).sort();while(keys.length>30)delete s.weekLog[keys.shift()];}
 function calcDayPoints(s){let p=0;(s.completedQuests||[]).forEach(id=>{const q=DAILY_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});(s.completedActivities||[]).forEach(id=>{const q=ACTIVITY_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});(s.completedConnections||[]).forEach(id=>{const q=CONNECTION_QUESTS.find(x=>x.id===id);if(q)p+=q.pts;});return p;}
 function calcGrade(n){if(n>=10)return'A+';if(n>=8)return'A';if(n>=6)return'B+';if(n>=4)return'B';if(n>=3)return'C+';if(n>=2)return'C';if(n>=1)return'D';return'F';}
@@ -1169,7 +1173,7 @@ document.getElementById('setup-go').addEventListener('click',()=>{const name=doc
 document.getElementById('setup-name').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('setup-go').click();});
 function showApp(){setupScreen.style.display='none';mainApp.style.display='block';document.getElementById('mute-toggle').style.display='block';document.getElementById('greeting').textContent=`Keep going, ${state.name}!`;updateModeUI();renderAll();startStreakTimer();}
 document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{sfxTap();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');});});
-function checkNewDay(){if(state.today!==todayKey()){saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.completedConnections=[];state.bonus75=false;state.bonus100=false;state.today=todayKey();saveState();}}
+function checkNewDay(){if(state.today!==todayKey()){saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.completedConnections=[];state.bonus75=false;state.bonus100=false;state.questCritLog={};state.today=todayKey();saveState();}}
 function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();renderMilestones();renderTriggerStats();renderIfThenPlans();renderGratitudeLog();renderSleepUI();showRandomIfThen();renderMorningCheckin();renderCravingAvg();renderAppreciationLog();renderRedirectLog();renderAnticipationLog();}
 function renderStats(){document.getElementById('stat-points').textContent=state.points;const rp=document.getElementById('roller-points');if(rp)rp.textContent=state.points;document.getElementById('stat-quests').textContent=state.totalQuestsCompleted;const h=Math.floor(state.bestStreak/3600),m=Math.floor((state.bestStreak%3600)/60);document.getElementById('stat-best').textContent=h>0?`${h}h${m>0?m+'m':''}`:`${m}m`;}
 function renderGrade(){const n=state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length;const grade=calcGrade(n),color=gradeColor(grade);const b=document.getElementById('grade-badge');b.textContent=grade;b.style.borderColor=color;b.style.color=color;b.style.background=color+'18';b.style.boxShadow=`0 0 20px ${color}33`;}
@@ -1234,9 +1238,11 @@ function toggleQuest(quest,type){
   if(quest.id==='conn-gratitude'){
     const arr=getQuestArr(type);
     if(arr.includes(quest.id)){
+      const earnedPts=(state.questCritLog||{})[quest.id]||quest.pts;
       arr.splice(arr.indexOf(quest.id),1);
-      state.points=Math.max(0,state.points-quest.pts);
+      state.points=Math.max(0,state.points-earnedPts);
       state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);
+      delete state.questCritLog[quest.id];
       sfxQuestUndo();
       saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
       return;
@@ -1248,9 +1254,11 @@ function toggleQuest(quest,type){
   if(TEXT_OVERLAY_QUESTS[quest.id]){
     const arr=getQuestArr(type);
     if(arr.includes(quest.id)){
+      const earnedPts=(state.questCritLog||{})[quest.id]||quest.pts;
       arr.splice(arr.indexOf(quest.id),1);
-      state.points=Math.max(0,state.points-quest.pts);
+      state.points=Math.max(0,state.points-earnedPts);
       state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);
+      delete state.questCritLog[quest.id];
       sfxQuestUndo();
       saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
       return;
@@ -1258,15 +1266,25 @@ function toggleQuest(quest,type){
     openTextOverlay(quest,type);
     return;
   }
-  // Special: vulnerability quest also increments counter
+  // Standard quest toggle — crit result is locked on first check
   const arr=getQuestArr(type);
   const idx=arr.indexOf(quest.id);
-  if(idx>=0){arr.splice(idx,1);state.points=Math.max(0,state.points-quest.pts);state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);sfxQuestUndo();if(quest.id==='conn-vuln')state.vulnerabilityCount=Math.max(0,(state.vulnerabilityCount||0)-1);}
-  else{
+  if(idx>=0){
+    // Uncheck: deduct what was actually earned (base or crit), not just base
+    const earnedPts=(state.questCritLog||{})[quest.id]||quest.pts;
+    arr.splice(idx,1);
+    state.points=Math.max(0,state.points-earnedPts);
+    state.totalQuestsCompleted=Math.max(0,state.totalQuestsCompleted-1);
+    delete state.questCritLog[quest.id];
+    sfxQuestUndo();
+    if(quest.id==='conn-vuln')state.vulnerabilityCount=Math.max(0,(state.vulnerabilityCount||0)-1);
+  }else{
     arr.push(quest.id);
     const cr=critCheck(quest.pts);
     state.points+=cr.pts;
     state.totalQuestsCompleted++;
+    // Lock the crit result so unchecking deducts the right amount
+    state.questCritLog[quest.id]=cr.pts;
     if(quest.id==='conn-vuln')state.vulnerabilityCount=(state.vulnerabilityCount||0)+1;
     if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(`CRITICAL HIT! +${cr.pts} pts!`,'crit');showPointsPopup(`CRIT +${cr.pts}`);}
     else{sfxQuestComplete();miniConfetti();showPointsPopup(`+${cr.pts}`);}
@@ -1361,6 +1379,7 @@ document.getElementById('grat-save').addEventListener('click',()=>{
     const cr=critCheck(q.pts);
     state.points+=cr.pts;
     state.totalQuestsCompleted++;
+    state.questCritLog['conn-gratitude']=cr.pts;
     if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(`Gratitude logged — CRIT! +${cr.pts} pts!`,'crit');}
     else{sfxQuestComplete();miniConfetti();showToast('Gratitude logged! +'+q.pts+' pts','points');}
     showPointsPopup(`+${cr.pts}`);
@@ -1481,7 +1500,7 @@ function doRoll(){
 }
 function showResult(dur,act,loc,int2,dir,tier){isRolling=false;updateRollBtn();renderTiers();const text=`${dur} of ${int2} ${act} ${loc} — ${dir}`;document.getElementById('result-text').textContent=text;document.getElementById('result-card').classList.add('visible');sfxJackpot();bigConfetti();const now2=new Date();const dateStr=now2.toLocaleDateString('en-US',{month:'short',day:'numeric'})+' '+now2.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});state.rollHistory.unshift({text,date:dateStr,tier:tier.name});if(state.rollHistory.length>30)state.rollHistory.length=30;saveState();renderHistory();}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
-function renderHistory(){const list=document.getElementById('history-list'),card=document.getElementById('history-card');if(!state.rollHistory.length){card.style.display='none';return;}card.style.display='';list.innerHTML='';state.rollHistory.forEach(item=>{const el=document.createElement('div');el.className='history-item';el.innerHTML=`<div class="history-text">${item.text}<br><small style="color:var(--chalk-dim)">${item.tier}</small></div><div class="history-date">${item.date}</div>`;list.appendChild(el);});}
+function renderHistory(){const list=document.getElementById('history-list'),card=document.getElementById('history-card');if(!state.rollHistory.length){card.style.display='none';return;}card.style.display='';list.innerHTML='';state.rollHistory.forEach((item,i)=>{const el=document.createElement('div');el.className='history-item';el.style.opacity=item.redeemed?'0.5':'1';el.style.position='relative';el.innerHTML=`<div class="history-text">${item.redeemed?'<span style="color:var(--green);font-size:0.75rem;">&#10003; REDEEMED</span><br>':''}${item.text}<br><small style="color:var(--chalk-dim)">${item.tier}</small></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;"><div class="history-date">${item.date}</div>${item.redeemed?'':`<button class="redeem-btn" data-idx="${i}" style="padding:4px 10px;border:1px solid var(--green);border-radius:6px;background:rgba(80,200,120,0.1);color:var(--green);font-family:'Patrick Hand',cursive;font-size:0.75rem;cursor:pointer;">Redeem</button>`}</div>`;list.appendChild(el);});list.querySelectorAll('.redeem-btn').forEach(btn=>{btn.addEventListener('click',(e)=>{e.stopPropagation();const idx=parseInt(btn.dataset.idx,10);state.rollHistory[idx].redeemed=true;state.rollHistory[idx].redeemedDate=new Date().toISOString();saveState();renderHistory();sfxQuestComplete();miniConfetti();showToast('Reward redeemed! Enjoy it.','points');});});}
 function renderCustom(){renderMenuList('offerings-list',state.offerings,'offerings');renderMenuList('cravings-list',state.cravings,'cravings');}
 function renderMenuList(elId,arr,key){const list=document.getElementById(elId);list.innerHTML='';arr.forEach((r,i)=>{const el=document.createElement('div');el.className='custom-reward-item';el.innerHTML=`<span>${r}</span><button class="remove-btn">&times;</button>`;el.querySelector('.remove-btn').addEventListener('click',()=>{state[key].splice(i,1);saveState();renderCustom();sfxTap();});list.appendChild(el);});}
 document.getElementById('add-offering').addEventListener('click',()=>addToMenu('offering-input','offerings','offering'));
@@ -1495,7 +1514,7 @@ document.getElementById('import-input').addEventListener('keydown',e=>{if(e.key=
 function doImport(){const input=document.getElementById('import-input'),raw=input.value.trim();if(!raw)return;try{const json=JSON.parse(decodeURIComponent(escape(atob(raw))));if(!json.offerings&&!json.cravings)throw new Error('bad');let added=0;if(json.offerings){json.offerings.forEach(r=>{if(!state.offerings.includes(r)){state.offerings.push(r);added++;}});}if(json.cravings){json.cravings.forEach(r=>{if(!state.cravings.includes(r)){state.cravings.push(r);added++;}});}input.value='';saveState();renderCustom();const who=json.name||'Partner';sfxJackpot();miniConfetti();showToast(`Imported ${added} items from ${who}!`,'points');}catch(e){showToast('Invalid code — ask your partner to re-export.');}}
 function renderWeekly(){const grid=document.getElementById('weekly-grid');grid.innerHTML='';const days=[],now=new Date();for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let wt=0,wq=0;days.forEach(dk=>{const d=new Date(dk+'T12:00:00'),isT=dk===todayKey();const log=(state.weekLog&&state.weekLog[dk])||null;const pts=log?log.pts:(isT?calcDayPoints(state):0);const q=log?log.quests:(isT?state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length:0);const grade=log?log.grade:(isT?calcGrade(q):'-');wt+=pts;wq+=q;const el=document.createElement('div');el.className=`day-cell${isT?' today':''}`;const col=grade!=='-'?gradeColor(grade):'var(--chalk-dim)';el.innerHTML=`<div class="day-label">${dn[d.getDay()]}</div><div class="day-grade" style="color:${col}">${grade}</div><div class="day-pts">${pts}p</div>`;grid.appendChild(el);});document.getElementById('week-total').textContent=`${wt} pts`;const wg=calcGrade(Math.round(wq/7));const wge=document.getElementById('week-grade');wge.textContent=wg;wge.style.color=gradeColor(wg);}
 document.getElementById('share-btn').addEventListener('click',()=>{sfxTap();const days=[],now=new Date();for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];let r=`CLEAN STREAK REPORT CARD\nStudent: ${state.name}\nWeek of ${new Date(days[0]+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric'})} - ${new Date(days[6]+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}\n${'─'.repeat(28)}\n`;let wt=0,wq=0;days.forEach(dk=>{const d=new Date(dk+'T12:00:00'),isT=dk===todayKey();const log=(state.weekLog&&state.weekLog[dk])||null;const pts=log?log.pts:(isT?calcDayPoints(state):0);const q=log?log.quests:(isT?state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length:0);const grade=log?log.grade:(isT?calcGrade(q):'-');wt+=pts;wq+=q;const star=(grade==='A+'||grade==='A')?' *':'';r+=`${dn[d.getDay()]}: ${grade}${star}  (${pts} pts, ${q} quests)\n`;});r+=`${'─'.repeat(28)}\nTotal: ${wt} pts\nBest Clean Streak: ${Math.floor(state.bestStreak/3600)}h ${Math.floor((state.bestStreak%3600)/60)}m\nMerit Balance: ${state.points} pts\n\n* = Gold Star Day`;try{navigator.clipboard.writeText(r);showToast('Report card copied! Send it over.','points');sfxQuestComplete();}catch(e){const ta=document.createElement('textarea');ta.value=r;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);showToast('Report card copied!','points');sfxQuestComplete();}});
-document.getElementById('btn-new-day').addEventListener('click',()=>{if(!confirm('Reset today\'s quests? Points and history stay.'))return;saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.today=todayKey();saveState();renderAll();showToast('New day! Fresh start.');});
+document.getElementById('btn-new-day').addEventListener('click',()=>{if(!confirm('Reset today\'s quests? Points and history stay.'))return;saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.completedConnections=[];state.questCritLog={};state.bonus75=false;state.bonus100=false;state.today=todayKey();saveState();renderAll();showToast('New day! Fresh start.');});
 document.getElementById('btn-clear-all').addEventListener('click',()=>{if(!confirm('Clear ALL data? This cannot be undone.'))return;if(!confirm('Are you really sure?'))return;localStorage.removeItem('smokefree_v3');state=defaultState();mainApp.style.display='none';setupScreen.style.display='flex';document.getElementById('mute-toggle').style.display='none';});
 let toastTimeout=null;
 function showToast(msg,cls){const el=document.getElementById('toast');el.textContent=msg;el.className='toast visible'+(cls?' '+cls:'');sfxToast();clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>{el.classList.remove('visible');},2500);}
@@ -1655,6 +1674,7 @@ function openTextOverlay(quest,type){
       arr.push(quest.id);
       const cr=critCheck(quest.pts);
       state.points+=cr.pts;state.totalQuestsCompleted++;
+      state.questCritLog[quest.id]=cr.pts;
       if(cr.isCrit){sfxCrit();showCritPopup(cr.bonus);showToast(config.label+' — CRIT! +'+cr.pts+' pts!','crit');}
       else{sfxQuestComplete();miniConfetti();showToast(config.label+'! +'+quest.pts+' pts','points');}
       showPointsPopup(`+${cr.pts}`);

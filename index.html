@@ -429,7 +429,7 @@ html { scroll-behavior: smooth; }
     <p style="color:var(--chalk-dim);">Enter your name to get started</p>
     <input type="text" class="name-input" id="setup-name" placeholder="Your name..." maxlength="20" autocomplete="off">
     <button class="setup-btn" id="setup-go">Let's Go</button>
-    <p style="color:var(--chalk-dim);font-size:0.8rem;max-width:280px;">Each person sets up on their own phone. Track your clean streaks and earn rewards together.</p>
+    <p style="color:var(--chalk-dim);font-size:0.8rem;max-width:280px;">Each person sets up on their own phone. Cut back on weed, vaping, doom scrolling, and other dopamine traps — together.</p>
     <div id="install-hint" style="max-width:300px;margin-top:12px;padding:14px 16px;background:var(--bg-card);border:2px solid var(--border);border-radius:12px;text-align:left;">
       <p style="font-family:'Permanent Marker',cursive;font-size:0.85rem;color:var(--gold);margin-bottom:8px;text-align:center;">Install as an App</p>
       <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:6px;"><strong style="color:var(--chalk);">iPhone (Safari):</strong> Tap the Share button (square with arrow) then "Add to Home Screen"</p>
@@ -687,7 +687,7 @@ html { scroll-behavior: smooth; }
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> About Clean Streak</div>
         <p style="font-size:0.95rem;color:var(--chalk);line-height:1.6;margin-bottom:14px;">
-          Clean Streak is a couples accountability app designed to help you and your partner cut back on weed, vaping, and other dopamine shortcuts — together.
+          Clean Streak is a couples accountability app designed to help you and your partner cut back on weed, vaping, doom scrolling, and other dopamine shortcuts — together.
         </p>
 
         <p style="font-family:'Permanent Marker',cursive;font-size:0.95rem;color:var(--gold);margin-bottom:8px;">Why It Works</p>
@@ -702,7 +702,8 @@ html { scroll-behavior: smooth; }
           Every tip in this app is grounded in clinical research, not Reddit wisdom. Topics include:
         </p>
         <ul style="list-style:none;padding:0;margin-bottom:16px;">
-          <li style="font-size:0.85rem;color:var(--chalk);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span><strong>Dopamine &amp; Reward Systems</strong> — how weed, nicotine, sugar, and screens hijack the mesolimbic pathway</li>
+          <li style="font-size:0.85rem;color:var(--chalk);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span><strong>Dopamine &amp; Reward Systems</strong> — how weed, nicotine, sugar, doom scrolling, and screens hijack the mesolimbic pathway</li>
+          <li style="font-size:0.85rem;color:var(--chalk);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span><strong>Social Media &amp; Variable Reinforcement</strong> — how infinite scroll uses the same slot machine psychology as gambling</li>
           <li style="font-size:0.85rem;color:var(--chalk);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span><strong>Cross-Addiction</strong> — why cutting one substance while leaning on another doesn't work</li>
           <li style="font-size:0.85rem;color:var(--chalk);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span><strong>Attachment Styles</strong> — how anxious and avoidant patterns drive cravings through cortisol and isolation</li>
           <li style="font-size:0.85rem;color:var(--chalk);padding:3px 0;padding-left:16px;position:relative;line-height:1.5;"><span style="position:absolute;left:0;color:var(--gold);">&#8226;</span><strong>Co-Regulation</strong> — using your partner's nervous system as a real-time anti-craving tool</li>
@@ -736,7 +737,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.3.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.4.0</p>
         </div>
       </div>
     </div>
@@ -790,10 +791,17 @@ html { scroll-behavior: smooth; }
 </div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='3.3.0';
+var APP_VERSION='3.4.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 // Changelog — add new entries at the top, oldest at the bottom
 var CHANGELOG = [
+  { version:'3.4.0', notes:[
+    'Doom Scrolling is now a first-class vice — 4 new daily quests for phone/screen discipline',
+    '2 new activity quests: Phone Down 30+ min, Delete/Logout a time-sink app',
+    'New trigger categories: Doom scrolling & Phone pickup',
+    '11 new doom scrolling tips per mode — variable reinforcement, infinite scroll exploit, blue light, cortisol loops',
+    'Updated app description & science section for social media addiction',
+  ]},
   { version:'3.3.0', notes:[
     'Auto day reset — quests now reset at midnight even if the app stays open',
     'Morning check-in resets on manual New Day button',
@@ -968,6 +976,16 @@ const TIPS_SPICY = [
   "Progressive muscle relaxation — tensing and releasing each muscle group for 5 seconds — activates your parasympathetic nervous system within minutes. When a craving has you physically wound up and you can't sit still, this gives your body a release that doesn't involve a screen or a substance.",
   "Completing small tasks releases dopamine — it's called completion bias. When a craving hits, pick the smallest quest in this app and do it. That checkmark gives your brain a hit, and that hit competes directly with the craving. This app isn't just tracking — it's treating.",
   "Your brain can't distinguish between vividly imagining a reward and experiencing one — both release dopamine. Close your eyes and picture exactly what you're going to do to your partner tonight. Be specific. That visualization gives your brain what it's looking for without you giving in to anything.",
+  "Social media feeds use variable ratio reinforcement — the exact same reward schedule as slot machines. You scroll because maybe the next post is the good one. Your brain is literally gambling every time you open the app. The house always wins, and you always lose time.",
+  "Infinite scroll was designed by Aza Raskin, and he publicly regrets it. It removes the natural stopping cue your brain needs to disengage. Without a bottom to the page, your prefrontal cortex never gets the signal to stop. That's not a feature — it's an exploit.",
+  "Every notification is a micro-dose of dopamine. Your phone trains your brain to expect variable rewards at random intervals — identical to how nicotine and THC work. Turning off notifications isn't about discipline, it's about removing the cue that starts the craving loop.",
+  "Average screen time is over 7 hours a day. That's not a habit — it's a part-time job you don't get paid for. Every hour you reclaim is an hour for your partner, your body, your sleep, or your actual goals. Track it like you track your clean streak.",
+  "The 'checking loop' — unlock, scroll, lock, repeat — fires dopamine on the unlock, not on what you find. Your brain is addicted to the act of checking, not the content. That's why you pick up the phone, scroll for 10 minutes, and can't remember a single thing you saw.",
+  "Blue light from screens after sunset suppresses melatonin production by up to 50%. Your phone in bed isn't just stealing time — it's chemically preventing the sleep that makes tomorrow's cravings weaker. Charge it in another room. Your partner's body heat is a better sleep aid.",
+  "Research from the University of Pennsylvania showed that limiting social media to 30 minutes a day for 3 weeks significantly reduced loneliness and depression. Not deleting it — just capping it. Set a timer. The feelings of connection you get from scrolling are counterfeit.",
+  "Doom scrolling triggers the same cortisol response as watching the news on a loop — your body enters a low-grade stress state that feels like alertness but is actually anxiety. That anxiety then triggers cravings for weed, nicotine, or food to calm down. The scroll caused the craving.",
+  "Your thumb's muscle memory on a phone screen is a motor pattern identical to the hand-to-mouth habit of smoking. Same neural pathway, same automaticity. When you catch yourself unlocking without a reason, that's not boredom — that's a conditioned reflex. Treat it like a craving.",
+  "Comparison on social media activates the anterior cingulate cortex — the brain's error detection system — which registers 'I'm not enough' as a physical threat. That threat response spikes cortisol, which drives cravings. You're not just scrolling — you're poisoning your self-worth and then self-medicating.",
 ];
 const TIPS_FUN = [
   "Breaking a habit rewires your brain's reward system. After a few weeks, the things that actually matter — connection, laughter, rest — start feeling better than the habit ever did.",
@@ -1050,6 +1068,16 @@ const TIPS_FUN = [
   "Progressive muscle relaxation — tensing and releasing each muscle group for 5 seconds — activates your parasympathetic nervous system in minutes. When a craving has you physically wound up, this gives your body a constructive release.",
   "Checking off a small task releases dopamine — your brain treats completion as a reward. When a craving hits, pick the smallest quest in this app and do it. That checkmark competes directly with the craving. The app isn't just tracking — it's treating.",
   "Visualization works because your brain can't tell the difference between vividly imagining a reward and experiencing one — both release dopamine. Picture something you're looking forward to in detail. That mental image gives your brain what it's craving without you giving in.",
+  "Social media feeds use variable ratio reinforcement — the same reward schedule as slot machines and gambling. You scroll because maybe the next post is the good one. Your brain is literally gambling every time you open the app, and you always lose time.",
+  "Infinite scroll was designed to remove natural stopping cues — the bottom of the page, the end of the chapter. Without that signal, your prefrontal cortex never gets the cue to disengage. It's not a feature, it's an exploit of your attention. Close the app. Put the phone face-down.",
+  "Every notification is a micro-dose of dopamine. Your phone trains your brain to expect random rewards at random intervals — the same mechanism as nicotine. Turning off non-essential notifications isn't about willpower, it's about removing the trigger that starts the craving loop.",
+  "Average screen time is over 7 hours per day. That's a part-time job you don't get paid for. Every hour you reclaim goes to your partner, your sleep, your body, or your actual goals. Track it the same way you track your clean streak.",
+  "The 'checking loop' — unlock, scroll, lock, repeat — fires dopamine on the unlock, not the content. Your brain is addicted to the act of checking, not what you find. That's why you pick up the phone, scroll for 10 minutes, and can't remember a single thing you saw.",
+  "Blue light from screens after sunset suppresses melatonin production by up to 50%. Your phone in bed isn't just stealing time — it's chemically preventing the deep sleep that makes tomorrow's cravings weaker. Charge it in another room.",
+  "A University of Pennsylvania study showed limiting social media to 30 minutes a day for 3 weeks significantly reduced loneliness and depression. Not deleting it — just capping it. Set a timer. The connection you feel while scrolling is counterfeit — it doesn't build anything.",
+  "Doom scrolling triggers a low-grade cortisol response — your body enters a stress state that feels like alertness but is actually anxiety. That anxiety then drives cravings for substances to calm down. The scroll caused the craving. You're creating the problem you're trying to escape.",
+  "Your thumb's muscle memory on a phone screen is the same motor pattern as the hand-to-mouth habit of smoking. Same neural pathway, same automaticity. When you catch yourself unlocking without a reason, that's not boredom — that's a conditioned reflex. Treat it like a craving.",
+  "Comparison on social media activates the brain's error detection system, which registers 'I'm not enough' as a threat. That threat spikes cortisol, which drives cravings. You're not just scrolling — you're eroding your self-worth and then self-medicating with another dopamine shortcut.",
 ];
 const CONTENT = {
   spicy: {
@@ -1134,6 +1162,7 @@ const MILESTONES = [
 const TRIGGER_CATS = [
   'Boredom','Stress / Anxiety','After a meal','Waking up','Social pressure',
   'Difficult conversation','Habit / routine','Emotional pain','Celebration','Just because',
+  'Doom scrolling led to it','Picked up phone out of habit',
 ];
 const DAILY_QUESTS = [
   {id:'noon',name:'No weed or vape until noon',pts:25},
@@ -1144,6 +1173,10 @@ const DAILY_QUESTS = [
   {id:'aftermeal',name:'Skipped the after-meal hit',pts:30},
   {id:'errands',name:'Ran errands without hitting it',pts:25},
   {id:'sleep-goal',name:'Hit my sleep goal',pts:30},
+  {id:'no-scroll-noon',name:'No doom scrolling until noon',pts:25},
+  {id:'phone-free-meal',name:'Phone-free meal (actually tasted the food)',pts:20},
+  {id:'screen-limit',name:'Non-work screen time under 2 hours',pts:40},
+  {id:'no-phone-bed',name:'No phone in bed (charged it elsewhere)',pts:35},
 ];
 const ACTIVITY_QUESTS = [
   {id:'walk',name:'Went for a walk instead',pts:20},
@@ -1157,6 +1190,8 @@ const ACTIVITY_QUESTS = [
   {id:'cold',name:'Cold exposure (30+ seconds)',pts:200},
   {id:'redirect-energy',name:'Redirected craving energy',pts:20},
   {id:'anticipation',name:'Wrote what I\'m looking forward to',pts:15},
+  {id:'phone-down',name:'Put the phone down for 30+ minutes',pts:25},
+  {id:'app-delete',name:'Deleted or logged out of a time-sink app',pts:50},
 ];
 const CONNECTION_QUESTS = [
   {id:'conn-redirect',name:'Chose my partner over a craving',pts:25},
@@ -1193,7 +1228,7 @@ const PRODUCTIVE_TASKS = [
 ];
 // Time-locked quests: can't check these before the stated hour
 const TIME_LOCKED_QUESTS = {
-  'noon':12, '2pm':14, '6pm':18, 'allday':20,
+  'noon':12, '2pm':14, '6pm':18, 'allday':20, 'no-scroll-noon':12,
 };
 const TIME_LOCK_MESSAGES = [
   "Nice try! I see how eager you are to earn those points.",

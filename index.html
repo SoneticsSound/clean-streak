@@ -680,6 +680,8 @@ html { scroll-behavior: smooth; }
       </div>
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> Settings</div>
+        <p style="font-size:0.85rem;color:var(--chalk-dim);margin-bottom:8px;">I'm working on:</p>
+        <div class="vice-picker" id="vice-settings"></div>
         <div id="sleep-display" class="sleep-display" style="display:none;">
           <span>Sleep goal:</span> <strong id="sleep-goal-text">8 hours</strong>
           <button class="remove-btn" id="sleep-edit" style="color:var(--chalk-dim);font-size:0.8rem;">edit</button>
@@ -752,7 +754,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.5.0</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.5.1</p>
         </div>
       </div>
     </div>
@@ -806,10 +808,15 @@ html { scroll-behavior: smooth; }
 </div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='3.5.0';
+var APP_VERSION='3.5.1';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 // Changelog — add new entries at the top, oldest at the bottom
 var CHANGELOG = [
+  { version:'3.5.1', notes:[
+    'Vice toggle in Settings — existing users can now add/remove vices anytime',
+    '12 new self-compassion tips — slipping doesn\'t erase progress, indulgence as novelty not compulsion',
+    'Tips for partners: how to respond to a slip without triggering a shame spiral',
+  ]},
   { version:'3.5.0', notes:[
     'Vice selection on setup — choose Weed & Vaping, Doom Scrolling, and/or Porn',
     'Only see quests relevant to your selected vices',
@@ -817,7 +824,6 @@ var CHANGELOG = [
     'Quest chain dependencies — checking "by 6 PM" auto-checks noon and 2 PM',
     'Unchecking a lower tier auto-unchecks all higher tiers',
     'Collapsible quest/milestone sections — tap the header to expand/collapse',
-    'Existing users default to Weed & Doom Scrolling (change in Settings coming soon)',
   ]},
   { version:'3.4.0', notes:[
     'Doom Scrolling is now a first-class vice — 4 new daily quests for phone/screen discipline',
@@ -1015,6 +1021,11 @@ const TIPS_SPICY = [
   "Research shows heavy porn use shrinks the striatum — the brain region responsible for motivation and reward sensitivity. Less gray matter there means you need more stimulation to feel anything. Quitting reverses this. Your brain physically heals.",
   "The shame cycle after porn is a dopamine crash followed by cortisol spike — the same neurochemical pattern as a hangover. That shame drives the next relapse. Breaking the cycle starts with forgiving yourself for the last one.",
   "Porn rewires your arousal template — what turns you on starts requiring more novelty, more extremity. This is called escalation and it's the same tolerance pattern as addiction. Stepping away resets your baseline to real, sustainable arousal.",
+  "A slip is not a relapse. A relapse is not a failure. The goal isn't perfection — it's turning a compulsion into a choice. If you indulge once and move on, that's freedom. If you indulge once and spiral, that's the habit talking. This app tracks the difference.",
+  "Laughing about a slip isn't weakness — it's your nervous system refusing to enter the shame spiral. Shame floods your brain with cortisol, which triggers more cravings. Humor short-circuits that loop. If you can laugh at it, you're already winning.",
+  "The difference between a habit and a treat is frequency. Having a drink at a party is a treat. Having a drink every night is a habit. The goal isn't to never indulge — it's to make indulgence rare enough that it feels special again, not automatic.",
+  "Recovery isn't linear. Brain plasticity research shows that neural pathways weaken at different rates — some days feel easy, others feel impossible. A bad day after ten good ones doesn't mean you're back at zero. It means your brain is still rewiring. Keep going.",
+  "If your partner slips, don't punish them with silence or disappointment. That shame response is clinically proven to increase relapse. Instead: 'I see you. We go again.' That sentence is worth more than a lecture.",
 ];
 const TIPS_FUN = [
   "Breaking a habit rewires your brain's reward system. After a few weeks, the things that actually matter — connection, laughter, rest — start feeling better than the habit ever did.",
@@ -1112,6 +1123,11 @@ const TIPS_FUN = [
   "Every time you resist a porn urge, your prefrontal cortex gets a little stronger. That's the part of your brain responsible for impulse control, decision-making, and empathy. You're literally building a better brain.",
   "The post-porn shame spiral is a dopamine crash. Your brain drops below baseline, which feels like emptiness, guilt, or disconnection. It's not a character flaw — it's neurochemistry. And it stops when the habit does.",
   "Boredom and loneliness are the top two triggers for porn use. Having a plan for those moments — a walk, a text, a quest in this app — short-circuits the autopilot before it kicks in.",
+  "If you slipped today, take a breath. One bad day doesn't erase the good ones. The goal isn't to be perfect — it's to make the slip an exception, not the rule. If you're reading this, you're already doing the work.",
+  "The difference between a compulsion and a choice is awareness. If you indulge and enjoy it without guilt, that's a conscious decision. If you indulge and immediately feel empty, that's the habit running you. This app helps you notice which one it is.",
+  "Recovery researchers call it the 'abstinence violation effect' — one slip makes you think 'I already failed, so why bother?' That thought is the real enemy, not the slip. The slip is just a moment. The thought is what turns it into a pattern.",
+  "Your streak number doesn't define you. Some of the most growth happens right after a reset — that's when you learn what triggered it, what you'll do differently, and why you're still here. Progress isn't the number. Progress is the fact that you came back.",
+  "Be gentle with yourself the way you'd be gentle with your partner. If they slipped, you wouldn't call them weak. You'd say 'it's okay, we go again.' Give yourself that same grace. Self-compassion isn't soft — it's what makes the next streak possible.",
 ];
 const CONTENT = {
   spicy: {
@@ -1380,9 +1396,28 @@ document.querySelectorAll('.card-title[data-card]').forEach(title=>{
     saveState();
   });
 });
+// Vice settings for existing users
+function renderViceSettings(){
+  const container=document.getElementById('vice-settings');container.innerHTML='';
+  VICE_OPTIONS.forEach(v=>{
+    const btn=document.createElement('button');
+    btn.className='vice-btn'+((state.vices||[]).includes(v.id)?' selected':'');
+    btn.dataset.vice=v.id;
+    btn.textContent=v.icon+' '+v.label;
+    btn.addEventListener('click',()=>{
+      btn.classList.toggle('selected');
+      const active=[...container.querySelectorAll('.vice-btn.selected')].map(b=>b.dataset.vice);
+      if(active.length===0){btn.classList.add('selected');showToast('Keep at least one — you got this!');return;}
+      state.vices=active;saveState();
+      renderQuests();renderActivities();renderConnections();renderBonus();renderGrade();
+      sfxTap();
+    });
+    container.appendChild(btn);
+  });
+}
 document.querySelectorAll('.nav-btn').forEach(btn=>{btn.addEventListener('click',()=>{sfxTap();document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));btn.classList.add('active');document.getElementById(btn.dataset.section).classList.add('active');});});
 function checkNewDay(){if(state.today!==todayKey()){saveDayToLog(state);state.completedQuests=[];state.completedActivities=[];state.completedConnections=[];state.bonus75=false;state.bonus100=false;state.questCritLog={};state.today=todayKey();saveState();}}
-function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();renderMilestones();renderTriggerStats();renderIfThenPlans();renderGratitudeLog();renderSleepUI();showRandomIfThen();renderMorningCheckin();renderCravingAvg();renderAppreciationLog();renderRedirectLog();renderAnticipationLog();}
+function renderAll(){checkNewDay();renderStats();renderGrade();renderQuests();renderActivities();renderConnections();renderTiers();renderHistory();renderCustom();renderStreak();renderWeekly();renderTip();renderDopaMeter();renderBonus();renderMilestones();renderTriggerStats();renderIfThenPlans();renderGratitudeLog();renderSleepUI();showRandomIfThen();renderMorningCheckin();renderCravingAvg();renderAppreciationLog();renderRedirectLog();renderAnticipationLog();renderViceSettings();}
 function renderStats(){document.getElementById('stat-points').textContent=state.points;const rp=document.getElementById('roller-points');if(rp)rp.textContent=state.points;document.getElementById('stat-quests').textContent=state.totalQuestsCompleted;const h=Math.floor(state.bestStreak/3600),m=Math.floor((state.bestStreak%3600)/60);document.getElementById('stat-best').textContent=h>0?`${h}h${m>0?m+'m':''}`:`${m}m`;}
 function renderGrade(){const n=state.completedQuests.length+state.completedActivities.length+(state.completedConnections||[]).length;const grade=calcGrade(n),color=gradeColor(grade);const b=document.getElementById('grade-badge');b.textContent=grade;b.style.borderColor=color;b.style.color=color;b.style.background=color+'18';b.style.boxShadow=`0 0 20px ${color}33`;}
 function getQuestArr(type){return type==='quest'?state.completedQuests:type==='activity'?state.completedActivities:(state.completedConnections||[]);}

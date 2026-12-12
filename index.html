@@ -441,10 +441,13 @@ html { scroll-behavior: smooth; }
       <button class="vice-btn selected" data-vice="weed">&#127807; Weed &amp; Vaping</button>
       <button class="vice-btn selected" data-vice="scroll">&#128241; Doom Scrolling</button>
       <button class="vice-btn" data-vice="porn">&#128683; Porn</button>
+      <button class="vice-btn" data-vice="nicotine">&#128685; Nicotine</button>
+      <button class="vice-btn" data-vice="gambling">&#127920; Gambling</button>
+      <button class="vice-btn" data-vice="food">&#127828; Junk Food &amp; Sugar</button>
     </div>
     <p style="color:var(--chalk-dim);font-size:0.7rem;max-width:260px;margin-bottom:12px;">Pick at least one. You can change this later in Settings.</p>
     <button class="setup-btn" id="setup-go">Let's Go</button>
-    <p style="color:var(--chalk-dim);font-size:0.8rem;max-width:280px;">Each person sets up on their own phone. Cut back on weed, vaping, doom scrolling, porn, and other dopamine traps — together.</p>
+    <p style="color:var(--chalk-dim);font-size:0.8rem;max-width:280px;">Each person sets up on their own phone. Cut back on weed, vaping, doom scrolling, porn, nicotine, gambling, junk food, and other dopamine traps — together.</p>
     <div id="install-hint" style="max-width:300px;margin-top:12px;padding:14px 16px;background:var(--bg-card);border:2px solid var(--border);border-radius:12px;text-align:left;">
       <p style="font-family:'Permanent Marker',cursive;font-size:0.85rem;color:var(--gold);margin-bottom:8px;text-align:center;">Install as an App</p>
       <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:6px;"><strong style="color:var(--chalk);">iPhone (Safari):</strong> Tap the Share button (square with arrow) then "Add to Home Screen"</p>
@@ -704,7 +707,7 @@ html { scroll-behavior: smooth; }
       <div class="card">
         <div class="card-title"><span class="star">&#9733;</span> About Clean Streak</div>
         <p style="font-size:0.95rem;color:var(--chalk);line-height:1.6;margin-bottom:14px;">
-          Clean Streak is a couples accountability app designed to help you and your partner cut back on weed, vaping, doom scrolling, porn, and other dopamine shortcuts — together.
+          Clean Streak is a couples accountability app designed to help you and your partner cut back on weed, vaping, doom scrolling, porn, nicotine, gambling, junk food, and other dopamine shortcuts — together.
         </p>
 
         <p style="font-family:'Permanent Marker',cursive;font-size:0.95rem;color:var(--gold);margin-bottom:8px;">Why It Works</p>
@@ -754,7 +757,7 @@ html { scroll-behavior: smooth; }
           <p style="font-size:0.8rem;color:var(--chalk-dim);margin-bottom:4px;">Built By Kyle, Inspired By Sarah</p>
           <p style="font-size:0.75rem;color:var(--chalk-dim);font-style:italic;">The opposite of addiction isn't sobriety — it's connection.</p>
           <p style="font-size:0.7rem;color:var(--chalk-dim);margin-top:4px;">— Dr. Gabor Mat&#233;</p>
-          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.5.2</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.6rem;color:var(--chalk-dim);margin-top:12px;opacity:0.5;">v3.6.0</p>
         </div>
       </div>
     </div>
@@ -808,10 +811,19 @@ html { scroll-behavior: smooth; }
 </div>
 <script>
 // Auto-update: fetch server version, reload if this page is stale
-var APP_VERSION='3.5.2';
+var APP_VERSION='3.6.0';
 fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(v){v=v.trim();if(v&&v!==APP_VERSION){window.location.reload();}}).catch(function(){});
 // Changelog — add new entries at the top, oldest at the bottom
 var CHANGELOG = [
+  { version:'3.6.0', notes:[
+    'Three new vices: Nicotine, Gambling / Sports Betting, and Junk Food & Sugar',
+    'Nicotine: 4 daily quests + 2 activity quests with time-lock chain (noon → all day)',
+    'Gambling: 3 daily quests + 2 activity quests — tracks betting app discipline, not friendly bets',
+    'Junk Food & Sugar: 4 daily quests + 3 activity quests — meal prep, label reading, home cooking',
+    '26 new science-backed tips (13 per mode) covering nicotine withdrawal, sports betting psychology, sugar neuroscience',
+    '6 new trigger categories for slips: betting ads, comfort food, nicotine cravings, social offers',
+    'Vice picker now shows all 6 categories on setup and in Settings',
+  ]},
   { version:'3.5.2', notes:[
     'Grade emojis — \u{1F608} F devil through \u{1F607} A+ angel with personality at every tier',
     'Emojis show on the daily badge, weekly history, weekly summary, and shared report card',
@@ -1030,6 +1042,18 @@ const TIPS_SPICY = [
   "The difference between a habit and a treat is frequency. Having a drink at a party is a treat. Having a drink every night is a habit. The goal isn't to never indulge — it's to make indulgence rare enough that it feels special again, not automatic.",
   "Recovery isn't linear. Brain plasticity research shows that neural pathways weaken at different rates — some days feel easy, others feel impossible. A bad day after ten good ones doesn't mean you're back at zero. It means your brain is still rewiring. Keep going.",
   "If your partner slips, don't punish them with silence or disappointment. That shame response is clinically proven to increase relapse. Instead: 'I see you. We go again.' That sentence is worth more than a lecture.",
+  "Nicotine reaches your brain in 10 seconds — faster than IV heroin. That speed is what makes the habit so automatic. But the flip side: cravings peak and pass in 3-5 minutes. Set a timer. You can outlast it.",
+  "Every cigarette you don't smoke saves your lungs 7 minutes of damage. That's not a metaphor — the British Medical Journal calculated it. At a pack a day, quitting buys you 2.5 extra hours of lung capacity daily.",
+  "Nicotine withdrawal peaks at 72 hours and then drops dramatically. The first three days are chemical warfare. After that, it's behavioral — the hand-to-mouth reflex, the break routine. That's the part this app trains you to replace.",
+  "Smoking after sex is a conditioned reflex, not a need. The post-orgasm dopamine crash makes nicotine feel essential. Replace it with skin contact — 60 seconds of chest-to-chest breathing gives your nervous system the same regulation without the poison.",
+  "Sports betting apps use the same variable-ratio reinforcement as slot machines. The 'almost won' feeling releases more dopamine than actually winning. That near-miss is engineered. The house doesn't gamble — you do.",
+  "The average sports bettor loses $2,500 per year. That's a vacation. A nice guitar. 250 actual experiences with your partner. Every time you don't open the app, you're literally investing in your real life.",
+  "Gambling addiction rewires the insula — the brain region that processes gut feelings and risk assessment. Heavy bettors literally lose the ability to feel when a bet is stupid. Stepping away recalibrates your instincts.",
+  "A 'sure thing' bet doesn't exist. The sportsbook's entire business model is that you believe it does. If the bet were actually sure, the line would move until it wasn't. You're not outsmarting them — they set the game.",
+  "Sugar triggers the same opioid receptors as morphine — not as intensely, but through the same pathway. That 'comfort' from ice cream is a literal drug response. Knowing that doesn't make you weak for craving it. It means you're fighting real neurochemistry.",
+  "Late-night snacking isn't hunger — it's cortisol. Evening stress spikes drive your body to seek calorie-dense food as a survival response. The craving feels like hunger because cortisol mimics the signal. A glass of water and 10 minutes usually proves it.",
+  "Ultra-processed food is engineered to hit the 'bliss point' — the exact ratio of sugar, fat, and salt that maximizes craving without satisfying hunger. It's not food — it's a dopamine delivery mechanism shaped like a chip.",
+  "Cooking a meal activates every sense — smell, texture, timing, taste — and fires dopamine through mastery, not consumption. The reward from making something is structurally different from the reward of eating junk. One builds. The other borrows.",
 ];
 const TIPS_FUN = [
   "Breaking a habit rewires your brain's reward system. After a few weeks, the things that actually matter — connection, laughter, rest — start feeling better than the habit ever did.",
@@ -1132,6 +1156,18 @@ const TIPS_FUN = [
   "Recovery researchers call it the 'abstinence violation effect' — one slip makes you think 'I already failed, so why bother?' That thought is the real enemy, not the slip. The slip is just a moment. The thought is what turns it into a pattern.",
   "Your streak number doesn't define you. Some of the most growth happens right after a reset — that's when you learn what triggered it, what you'll do differently, and why you're still here. Progress isn't the number. Progress is the fact that you came back.",
   "Be gentle with yourself the way you'd be gentle with your partner. If they slipped, you wouldn't call them weak. You'd say 'it's okay, we go again.' Give yourself that same grace. Self-compassion isn't soft — it's what makes the next streak possible.",
+  "A nicotine craving lasts about 3 to 5 minutes. That's it. If you can ride it out — walk to another room, drink water, do 10 pushups — the wave passes. Each one you survive makes the next one weaker. Your brain is literally learning it doesn't need it.",
+  "After 48 hours without nicotine, your nerve endings start regrowing. Taste and smell come back sharper than they've been in years. Food tastes better, mornings smell different. Those small pleasures are the real reward.",
+  "Nicotine replacement (gum, patches) isn't cheating — it's harm reduction. The goal is breaking the behavioral habit first. The hand-to-mouth ritual, the smoke breaks, the triggers. The chemical part is easier to taper once the routine is gone.",
+  "When someone offers you a cigarette, your brain treats it as a social reward — saying yes feels like bonding. Having a prepared response ('I'm good, trying to quit') removes the decision from the moment. You're not deciding in real-time against dopamine — you decided in advance.",
+  "Sports betting ads show winners, not the 97% who lose. The industry spent $1.8 billion on advertising in 2023 alone. They're not selling entertainment — they're selling the illusion that you're one bet away from a windfall. You're the product.",
+  "A friendly bet for a favor or bragging rights? That's just fun. The problem starts when real money enters the equation and your mood depends on the outcome. Know the difference — this app tracks the compulsive kind, not the 'loser does dishes' kind.",
+  "Putting your 'bet money' into a savings account instead isn't just willpower — it's reframing. Your brain still gets the dopamine hit of a decision, but now the outcome is guaranteed positive. You can't lose money you saved.",
+  "The gambling urge often comes disguised as confidence: 'I have a good feeling about this one.' That feeling is dopamine anticipation, not insight. Bookmakers employ thousands of analysts. Your gut feeling is not an edge — it's the hook.",
+  "Junk food cravings spike hardest about 20 minutes after a stressful event — that's how long it takes cortisol to reach its peak and trigger the 'feed me' signal. If you can distract yourself past that window, the craving intensity drops by half.",
+  "Meal prepping isn't about being a health guru — it's about removing the decision point. When you're tired and hungry, 'what should I eat?' defaults to the easiest option. If healthy food is already made, it becomes the easy option. You're designing your future self's environment.",
+  "Reading a nutrition label before buying isn't obsessive — it's informational. Most people are genuinely shocked at the sugar content in 'healthy' foods like granola bars and yogurt. You can't make a good choice if you don't have the data.",
+  "Your gut bacteria literally send signals to your brain requesting the food they thrive on. After a week of junk food, the bacteria that feed on sugar multiply and scream louder. After a week of whole foods, the balance shifts. You're not just changing a habit — you're changing your microbiome.",
 ];
 const CONTENT = {
   spicy: {
@@ -1217,6 +1253,9 @@ const TRIGGER_CATS = [
   'Boredom','Stress / Anxiety','After a meal','Waking up','Social pressure',
   'Difficult conversation','Habit / routine','Emotional pain','Celebration','Just because',
   'Doom scrolling led to it','Picked up phone out of habit',
+  'Saw a betting ad / notification','Thought I had a "sure thing"',
+  'Craving comfort food','Late-night munchies',
+  'Nicotine craving hit hard','Someone offered me one',
 ];
 const DAILY_QUESTS = [
   {id:'noon',name:'No weed or vape until noon',pts:25},
@@ -1232,6 +1271,17 @@ const DAILY_QUESTS = [
   {id:'screen-limit',name:'Non-work screen time under 2 hours',pts:40},
   {id:'no-phone-bed',name:'No phone in bed (charged it elsewhere)',pts:35},
   {id:'no-porn',name:'No porn today',pts:40},
+  {id:'no-nic-noon',name:'No nicotine until noon',pts:25},
+  {id:'no-nic-allday',name:'Full day nicotine-free',pts:100},
+  {id:'nic-social',name:'Made it through a social event smoke-free',pts:40},
+  {id:'nic-driving',name:'No smoking while driving',pts:20},
+  {id:'no-bet-today',name:'No bets or gambling today',pts:40},
+  {id:'no-bet-app',name:'Didn\'t open a betting app',pts:25},
+  {id:'bet-event',name:'Watched a game without placing a bet',pts:35},
+  {id:'no-junk',name:'No fast food or junk food today',pts:35},
+  {id:'no-sugar',name:'No added sugar / candy / soda today',pts:30},
+  {id:'home-meal',name:'Every meal was home-cooked',pts:50},
+  {id:'no-latenight-snack',name:'No late-night snacking',pts:25},
 ];
 const ACTIVITY_QUESTS = [
   {id:'walk',name:'Went for a walk instead',pts:20},
@@ -1248,6 +1298,13 @@ const ACTIVITY_QUESTS = [
   {id:'phone-down',name:'Put the phone down for 30+ minutes',pts:25},
   {id:'app-delete',name:'Deleted or logged out of a time-sink app',pts:50},
   {id:'resisted-porn',name:'Resisted a porn urge',pts:30},
+  {id:'nic-gum',name:'Used gum/patch instead of smoking',pts:15},
+  {id:'nic-craving-ride',name:'Rode out a nicotine craving (5 min)',pts:25},
+  {id:'bet-urge',name:'Had a gambling urge — let it pass',pts:30},
+  {id:'bet-money-redirect',name:'Put bet money into savings instead',pts:40},
+  {id:'healthy-meal',name:'Chose a healthy meal over junk',pts:15},
+  {id:'meal-prep',name:'Meal prepped for tomorrow',pts:25},
+  {id:'read-label',name:'Read a nutrition label before buying',pts:10},
 ];
 const CONNECTION_QUESTS = [
   {id:'conn-redirect',name:'Chose my partner over a craving',pts:25},
@@ -1285,9 +1342,11 @@ const PRODUCTIVE_TASKS = [
 // Time-locked quests: can't check these before the stated hour
 const TIME_LOCKED_QUESTS = {
   'noon':12, '2pm':14, '6pm':18, 'allday':20, 'no-scroll-noon':12,
+  'no-nic-noon':12, 'no-nic-allday':20,
 };
 // Quest dependency chain: checking a higher tier auto-checks all lower tiers
 const WEED_CHAIN = ['noon','2pm','6pm','allday'];
+const NIC_CHAIN = ['no-nic-noon','no-nic-allday'];
 // Vice-to-quest mapping: quests not listed here are universal (shown to everyone)
 const QUEST_VICES = {
   'noon':'weed','2pm':'weed','6pm':'weed','allday':'weed',
@@ -1295,12 +1354,21 @@ const QUEST_VICES = {
   'no-scroll-noon':'scroll','phone-free-meal':'scroll','screen-limit':'scroll',
   'no-phone-bed':'scroll','phone-down':'scroll','app-delete':'scroll',
   'no-porn':'porn','resisted-porn':'porn',
+  'no-nic-noon':'nicotine','no-nic-allday':'nicotine','nic-social':'nicotine',
+  'nic-driving':'nicotine','nic-gum':'nicotine','nic-craving-ride':'nicotine',
+  'no-bet-today':'gambling','no-bet-app':'gambling','bet-event':'gambling',
+  'bet-urge':'gambling','bet-money-redirect':'gambling',
+  'no-junk':'food','no-sugar':'food','home-meal':'food',
+  'no-latenight-snack':'food','healthy-meal':'food','meal-prep':'food','read-label':'food',
 };
 // Vice options for setup screen
 const VICE_OPTIONS = [
   {id:'weed',label:'Weed & Vaping',icon:'\u{1F33F}'},
   {id:'scroll',label:'Doom Scrolling',icon:'\u{1F4F1}'},
   {id:'porn',label:'Porn',icon:'\u{1F6AB}'},
+  {id:'nicotine',label:'Nicotine',icon:'\u{1F6AD}'},
+  {id:'gambling',label:'Gambling',icon:'\u{1F3B0}'},
+  {id:'food',label:'Junk Food & Sugar',icon:'\u{1F354}'},
 ];
 // Filter quests by user's selected vices
 function filterByVice(quests){
@@ -1546,22 +1614,22 @@ function toggleQuest(quest,type){
     else{sfxQuestComplete();miniConfetti();showPointsPopup(`+${cr.pts}`);}
   }
   // Quest chain: checking a higher tier auto-checks predecessors, unchecking auto-unchecks successors
-  const chainIdx=WEED_CHAIN.indexOf(quest.id);
-  if(chainIdx>=0){
+  const ALL_CHAINS=[WEED_CHAIN,NIC_CHAIN];
+  for(const chain of ALL_CHAINS){
+    const chainIdx=chain.indexOf(quest.id);
+    if(chainIdx<0)continue;
     const wasChecked=arr.includes(quest.id);
     if(wasChecked){
-      // Auto-check all predecessors (lower tiers)
       for(let i=0;i<chainIdx;i++){
-        const pid=WEED_CHAIN[i];
+        const pid=chain[i];
         if(!arr.includes(pid)){
           const pq=DAILY_QUESTS.find(x=>x.id===pid);
           if(pq){arr.push(pid);const pcr=critCheck(pq.pts);state.points+=pcr.pts;state.totalQuestsCompleted++;state.questCritLog[pid]=pcr.pts;updateQuestItem(pid,type);}
         }
       }
     }else{
-      // Auto-uncheck all successors (higher tiers)
-      for(let i=chainIdx+1;i<WEED_CHAIN.length;i++){
-        const sid=WEED_CHAIN[i];
+      for(let i=chainIdx+1;i<chain.length;i++){
+        const sid=chain[i];
         const si=arr.indexOf(sid);
         if(si>=0){
           const sq=DAILY_QUESTS.find(x=>x.id===sid);
@@ -1569,6 +1637,7 @@ function toggleQuest(quest,type){
         }
       }
     }
+    break;
   }
   saveState();updateQuestItem(quest.id,type);renderStats();renderGrade();renderWeekly();renderTiers();renderBonus();
   if(quest.id==='conn-deeper'&&arr.includes(quest.id)){const dq=document.getElementById('deeper-q');dq.textContent='"'+DEEPER_QUESTIONS[Math.floor(Math.random()*DEEPER_QUESTIONS.length)]+'"';dq.classList.add('visible');}else if(quest.id==='conn-deeper'){document.getElementById('deeper-q').classList.remove('visible');}

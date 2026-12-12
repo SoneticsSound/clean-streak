@@ -58,7 +58,7 @@ body::before {
   margin: 0 auto;
   padding: 16px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
-  padding-bottom: 100px;
+  padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
 }
 .header { text-align: center; padding: 8px 0 10px; }
 .header h1 {
